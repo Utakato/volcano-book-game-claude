@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aventura Spatiala a lui Oliver - Activitati Distractive!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Fredoka+One&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Neue', cursive, sans-serif;
+            background: linear-gradient(180deg, #0d0d2b 0%, #1a1a2e 30%, #16213e 60%, #0f3460 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .star-particle {
+            position: fixed;
+            border-radius: 50%;
+            background: radial-gradient(circle, #FFD700, #FFFFFF);
+            animation: twinkle 3s ease-in-out infinite;
+            opacity: 0.7;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .space-svg {
+            width: 300px;
+            height: 200px;
+            margin: 0 auto 20px;
+            display: block;
+        }
+
+        .header h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3em;
+            color: #FFD700;
+            text-shadow: 3px 3px 0px #7B68EE, 6px 6px 0px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+            animation: title-bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes title-bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .header h2 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.5em;
+            color: #7B68EE;
+        }
+
+        .header .subtitle {
+            font-size: 1.2em;
+            color: #ddd;
+            margin-top: 10px;
+            background: rgba(255,255,255,0.1);
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .section {
+            background: white;
+            border-radius: 30px;
+            padding: 35px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 4px solid transparent;
+            transition: transform 0.3s, border-color 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+        }
+
+        .section.quiz { border-color: #7B68EE; }
+        .section.ordering { border-color: #FFD700; }
+        .section.matching { border-color: #32CD32; }
+        .section.mystery { border-color: #9370DB; }
+        .section.truefalse { border-color: #FF69B4; }
+        .section.story { border-color: #00CED1; }
+        .section.writing { border-color: #FF8C00; }
+
+        .section-icon {
+            font-size: 3em;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .section h2 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2em;
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 4px dashed;
+        }
+
+        .section.quiz h2 { color: #7B68EE; border-color: #C4B8FF; }
+        .section.ordering h2 { color: #DAA520; border-color: #FFE888; }
+        .section.matching h2 { color: #228B22; border-color: #90EE90; }
+        .section.mystery h2 { color: #7B2D8E; border-color: #D8A8E8; }
+        .section.truefalse h2 { color: #FF1493; border-color: #FFB6D9; }
+        .section.story h2 { color: #008B8B; border-color: #7FFFD4; }
+        .section.writing h2 { color: #FF8C00; border-color: #FFD280; }
+
+        .question-card {
+            background: linear-gradient(135deg, #F0EEFF, #FFFFFF);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 6px solid #7B68EE;
+            position: relative;
+        }
+
+        .question-number {
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: #7B68EE;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.3em;
+            box-shadow: 0 3px 10px rgba(123,104,238,0.4);
+        }
+
+        .question-text {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+            padding-top: 10px;
+            line-height: 1.4;
+        }
+
+        .question-image {
+            text-align: center;
+            font-size: 3em;
+            margin: 10px 0;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .option {
+            background: white;
+            border: 3px solid #E0E0E0;
+            border-radius: 15px;
+            padding: 15px;
+            font-size: 1.15em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            font-family: 'Comic Neue', cursive;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 60px;
+        }
+
+        .option:hover {
+            transform: scale(1.05);
+            border-color: #7B68EE;
+            background: #F0EEFF;
+        }
+
+        .option.correct {
+            background: linear-gradient(135deg, #90EE90, #98FB98) !important;
+            border-color: #32CD32 !important;
+            animation: correct-pulse 0.5s ease;
+        }
+
+        .option.wrong {
+            background: linear-gradient(135deg, #FFB6B6, #FFC0C0) !important;
+            border-color: #FF6347 !important;
+            animation: wrong-shake 0.5s ease;
+        }
+
+        @keyframes correct-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes wrong-shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .feedback {
+            text-align: center;
+            font-size: 1.4em;
+            font-weight: 700;
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 15px;
+            display: none;
+        }
+
+        .feedback.show { display: block; animation: fadeIn 0.5s; }
+        .feedback.correct-fb { background: #E8F5E9; color: #2E7D32; }
+        .feedback.wrong-fb { background: #FFEBEE; color: #C62828; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .score-display {
+            text-align: center;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8em;
+            color: #7B68EE;
+            margin: 20px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #F0EEFF, #E8E0FF);
+            border-radius: 20px;
+        }
+
+        .score-stars {
+            font-size: 2em;
+            margin-top: 10px;
+        }
+
+        /* Ordering steps */
+        .step-item {
+            background: white;
+            border: 3px solid #FFD700;
+            border-radius: 15px;
+            padding: 18px 20px;
+            margin: 10px 0;
+            font-size: 1.15em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .step-item:hover {
+            transform: scale(1.02);
+            background: #FFFDE0;
+        }
+
+        .step-item.step-correct {
+            background: linear-gradient(135deg, #90EE90, #98FB98) !important;
+            border-color: #32CD32 !important;
+            pointer-events: none;
+            animation: correct-pulse 0.5s ease;
+        }
+
+        .step-item.step-wrong {
+            background: linear-gradient(135deg, #FFB6B6, #FFC0C0) !important;
+            border-color: #FF6347 !important;
+            animation: wrong-shake 0.5s ease;
+        }
+
+        .step-number {
+            background: #FFD700;
+            color: #333;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.1em;
+            flex-shrink: 0;
+        }
+
+        .step-item.step-correct .step-number {
+            background: #32CD32;
+            color: white;
+        }
+
+        /* Matching */
+        .match-container {
+            display: flex;
+            justify-content: space-around;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .match-column {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .match-column h3 {
+            text-align: center;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.3em;
+            color: #228B22;
+            margin-bottom: 10px;
+        }
+
+        .match-item {
+            background: white;
+            border: 3px solid #90EE90;
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.15em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .match-item:hover {
+            transform: scale(1.05);
+            background: #F0FFF0;
+        }
+
+        .match-item.selected-match {
+            background: #90EE90;
+            border-color: #228B22;
+            box-shadow: 0 0 15px rgba(50,205,50,0.4);
+        }
+
+        .match-item.matched {
+            background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+            border-color: #4CAF50;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .match-item .emoji {
+            font-size: 2em;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* Mystery word */
+        .mystery-image {
+            text-align: center;
+            font-size: 5em;
+            margin: 20px 0;
+        }
+
+        .mystery-hint {
+            text-align: center;
+            font-size: 1.2em;
+            color: #666;
+            margin: 15px 0;
+            font-style: italic;
+        }
+
+        .letter-boxes {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .letter-box {
+            width: 55px;
+            height: 60px;
+            border: 3px solid #9370DB;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            font-weight: 700;
+            font-family: 'Fredoka One', cursive;
+            background: white;
+            color: #7B2D8E;
+            transition: all 0.3s;
+        }
+
+        .letter-box.filled {
+            background: linear-gradient(135deg, #E8D5F5, #D8BFE8);
+            border-color: #7B2D8E;
+            animation: pop-in 0.3s ease;
+        }
+
+        @keyframes pop-in {
+            0% { transform: scale(0.5); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .letter-keyboard {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 20px 0;
+        }
+
+        .key-btn {
+            width: 45px;
+            height: 50px;
+            border: 3px solid #9370DB;
+            border-radius: 10px;
+            background: white;
+            font-size: 1.3em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Comic Neue', cursive;
+            color: #333;
+        }
+
+        .key-btn:hover {
+            background: #E8D5F5;
+            transform: scale(1.1);
+        }
+
+        .key-btn.used {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        /* True/False */
+        .tf-card {
+            background: linear-gradient(135deg, #FFF0F5, #FFFFFF);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 6px solid #FF69B4;
+            text-align: center;
+        }
+
+        .tf-statement {
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .tf-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .tf-btn {
+            padding: 15px 40px;
+            border: 4px solid;
+            border-radius: 20px;
+            font-size: 1.4em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Fredoka One', cursive;
+            min-width: 140px;
+        }
+
+        .tf-btn.true-btn {
+            background: #E8F5E9;
+            border-color: #4CAF50;
+            color: #2E7D32;
+        }
+
+        .tf-btn.false-btn {
+            background: #FFEBEE;
+            border-color: #F44336;
+            color: #C62828;
+        }
+
+        .tf-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .tf-btn.correct-tf {
+            background: #4CAF50 !important;
+            color: white !important;
+            animation: correct-pulse 0.5s;
+        }
+
+        .tf-btn.wrong-tf {
+            background: #F44336 !important;
+            color: white !important;
+            animation: wrong-shake 0.5s;
+        }
+
+        .tf-feedback {
+            margin-top: 15px;
+            font-size: 1.2em;
+            font-weight: 700;
+            display: none;
+        }
+
+        .tf-feedback.show { display: block; }
+
+        /* Story fill in blanks */
+        .story-area {
+            background: #FFFFF0;
+            border: 3px dashed #00CED1;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .story-text {
+            font-size: 1.3em;
+            line-height: 2;
+            color: #333;
+        }
+
+        .story-blank {
+            display: inline-block;
+            min-width: 120px;
+            border-bottom: 3px solid #00CED1;
+            text-align: center;
+            padding: 2px 10px;
+            margin: 0 5px;
+            cursor: pointer;
+            font-weight: 700;
+            color: #008B8B;
+            transition: all 0.3s;
+        }
+
+        .story-blank:hover {
+            background: #E0FFFF;
+            border-radius: 8px;
+        }
+
+        .story-blank.filled-blank {
+            background: #E0FFFF;
+            border-radius: 8px;
+            border-bottom: 3px solid #008B8B;
+        }
+
+        .word-bank {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .bank-word {
+            background: white;
+            border: 3px solid #00CED1;
+            border-radius: 25px;
+            padding: 8px 20px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .bank-word:hover {
+            background: #E0FFFF;
+            transform: scale(1.1);
+        }
+
+        .bank-word.used-word {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        /* Writing section */
+        .write-card {
+            background: linear-gradient(135deg, #FFF5E6, #FFFFFF);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 6px solid #FF8C00;
+        }
+
+        .write-card .question-text {
+            padding-top: 0;
+        }
+
+        .write-input {
+            width: 100%;
+            padding: 12px 18px;
+            font-size: 1.2em;
+            font-weight: 700;
+            font-family: 'Comic Neue', cursive;
+            border: 3px solid #FFD280;
+            border-radius: 15px;
+            outline: none;
+            transition: border-color 0.3s;
+            margin: 10px 0;
+        }
+
+        .write-input:focus {
+            border-color: #FF8C00;
+        }
+
+        .write-input.input-correct {
+            border-color: #32CD32 !important;
+            background: #E8F5E9;
+        }
+
+        .write-input.input-wrong {
+            border-color: #FF6347 !important;
+            background: #FFEBEE;
+        }
+
+        .check-btn {
+            background: #FF8C00;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            padding: 10px 25px;
+            font-size: 1.1em;
+            font-family: 'Fredoka One', cursive;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .check-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .write-hint {
+            display: none;
+            margin-top: 8px;
+            padding: 8px 14px;
+            background: #FFF3E0;
+            border: 2px dashed #FF8C00;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: 700;
+            color: #E65100;
+        }
+
+        .write-hint.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        /* Fun fact */
+        .fun-fact {
+            background: linear-gradient(135deg, #1a1a3e, #16214e);
+            border: 3px solid #FFD700;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .fun-fact-icon {
+            font-size: 3em;
+            flex-shrink: 0;
+        }
+
+        .fun-fact-text {
+            font-size: 1.15em;
+            line-height: 1.5;
+            font-weight: 700;
+            color: #eee;
+        }
+
+        /* Progress */
+        .progress-container {
+            background: rgba(255,255,255,0.95);
+            border-radius: 30px;
+            padding: 20px 30px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .progress-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.3em;
+            color: #7B68EE;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #F0F0F0;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #7B68EE, #FFD700, #32CD32);
+            border-radius: 15px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .progress-text {
+            margin-top: 10px;
+            font-size: 1.1em;
+            font-weight: 700;
+            color: #666;
+        }
+
+        /* Celebration */
+        .celebration {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .celebration.show {
+            display: flex;
+        }
+
+        .celebration-content {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            text-align: center;
+            max-width: 500px;
+            animation: pop-in 0.5s ease;
+        }
+
+        .celebration-content h2 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.5em;
+            color: #7B68EE;
+        }
+
+        .celebration-content .big-emoji {
+            font-size: 5em;
+            margin: 20px 0;
+        }
+
+        .celebration-content p {
+            font-size: 1.3em;
+            color: #666;
+            margin: 10px 0;
+        }
+
+        .close-btn {
+            background: #7B68EE;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            font-family: 'Fredoka One', cursive;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.3s;
+        }
+
+        .close-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: linear-gradient(135deg, #7B68EE, #9370DB);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 20px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.3em;
+            z-index: 999;
+            box-shadow: 0 5px 20px rgba(123,104,238,0.5);
+            transition: transform 0.5s ease;
+            text-align: center;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Confetti */
+        .confetti-piece {
+            position: fixed;
+            font-size: 2em;
+            z-index: 998;
+            pointer-events: none;
+            animation: confetti-fall 2s ease-out forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+            100% { opacity: 0; transform: translateY(60vh) rotate(720deg) scale(0.3); }
+        }
+
+        /* Nav dots */
+        .nav-dots {
+            position: fixed;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        .nav-dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.7);
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .nav-dot:hover { transform: scale(1.3); }
+        .nav-dot.d1 { background: #7B68EE; }
+        .nav-dot.d2 { background: #FFD700; }
+        .nav-dot.d3 { background: #32CD32; }
+        .nav-dot.d4 { background: #9370DB; }
+        .nav-dot.d5 { background: #FF69B4; }
+        .nav-dot.d6 { background: #00CED1; }
+        .nav-dot.d7 { background: #FF8C00; }
+
+        @media (max-width: 600px) {
+            .header h1 { font-size: 2em; }
+            .options { grid-template-columns: 1fr; }
+            .section { padding: 20px; }
+            .match-container { flex-direction: column; }
+            .letter-box { width: 40px; height: 45px; font-size: 1.5em; }
+            .key-btn { width: 35px; height: 40px; font-size: 1em; }
+            .tf-btn { padding: 12px 20px; font-size: 1.1em; min-width: 110px; }
+        }
+
+        @media print {
+            body { background: white; }
+            .nav-dots, .star-particle { display: none; }
+            .section { break-inside: avoid; box-shadow: none; border: 2px solid #ccc; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Puncte de navigare -->
+<div class="nav-dots">
+    <div class="nav-dot d1" onclick="scrollToSection('quiz')" title="Test"></div>
+    <div class="nav-dot d2" onclick="scrollToSection('ordering')" title="Ordoneaza Pasii"></div>
+    <div class="nav-dot d3" onclick="scrollToSection('matching')" title="Potriveste"></div>
+    <div class="nav-dot d4" onclick="scrollToSection('mystery')" title="Cuvantul Misterios"></div>
+    <div class="nav-dot d5" onclick="scrollToSection('truefalse')" title="Adevarat sau Fals"></div>
+    <div class="nav-dot d6" onclick="scrollToSection('story')" title="Completeaza Povestea"></div>
+    <div class="nav-dot d7" onclick="scrollToSection('writing')" title="Scrie Raspunsul"></div>
+</div>
+
+<!-- Toast notification -->
+<div class="toast" id="toast"></div>
+
+<div class="container">
+
+    <!-- ===== HEADER ===== -->
+    <div class="header">
+        <svg class="space-svg" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+            <!-- Space background -->
+            <rect width="300" height="200" fill="#0d0d2b"/>
+            <!-- Stars -->
+            <circle cx="30" cy="25" r="2" fill="#FFD700" opacity="0.8">
+                <animate attributeName="opacity" values="0.8;0.3;0.8" dur="2s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="75" cy="50" r="1.5" fill="#FFF" opacity="0.6">
+                <animate attributeName="opacity" values="0.6;0.2;0.6" dur="2.5s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="260" cy="30" r="2" fill="#FFD700" opacity="0.7">
+                <animate attributeName="opacity" values="0.7;0.2;0.7" dur="1.8s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="220" cy="60" r="1.5" fill="#FFF" opacity="0.5">
+                <animate attributeName="opacity" values="0.5;0.1;0.5" dur="3s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="40" cy="150" r="1" fill="#FFF" opacity="0.6">
+                <animate attributeName="opacity" values="0.6;0.2;0.6" dur="2.2s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="280" cy="170" r="1.5" fill="#FFD700" opacity="0.5">
+                <animate attributeName="opacity" values="0.5;0.1;0.5" dur="2.8s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="15" cy="90" r="1" fill="#FFF" opacity="0.7">
+                <animate attributeName="opacity" values="0.7;0.3;0.7" dur="1.5s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="190" cy="20" r="1" fill="#FFF" opacity="0.4">
+                <animate attributeName="opacity" values="0.4;0.1;0.4" dur="3.2s" repeatCount="indefinite"/>
+            </circle>
+            <!-- Earth -->
+            <circle cx="150" cy="110" r="45" fill="#4A90D9"/>
+            <ellipse cx="140" cy="95" rx="20" ry="12" fill="#3CB371" opacity="0.8"/>
+            <ellipse cx="165" cy="120" rx="15" ry="10" fill="#3CB371" opacity="0.7"/>
+            <ellipse cx="130" cy="130" rx="10" ry="8" fill="#3CB371" opacity="0.6"/>
+            <!-- Atmosphere glow -->
+            <circle cx="150" cy="110" r="48" fill="none" stroke="#87CEEB" stroke-width="3" opacity="0.3"/>
+            <!-- Moon orbiting -->
+            <circle cx="220" cy="70" r="15" fill="#D4D4D4">
+                <animate attributeName="cx" values="220;230;220;210;220" dur="8s" repeatCount="indefinite"/>
+                <animate attributeName="cy" values="70;80;90;80;70" dur="8s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="215" cy="65" r="3" fill="#BFBFBF"/>
+            <circle cx="225" cy="73" r="2" fill="#C0C0C0"/>
+            <circle cx="218" cy="78" r="2.5" fill="#B8B8B8"/>
+        </svg>
+
+        <h1>Aventura Spatiala a lui Oliver!</h1>
+        <h2>Capitolul 2: Nasterea unei Planete</h2>
+        <div class="subtitle">Activitati Distractive pentru Mici Exploratori</div>
+    </div>
+
+    <!-- ===== PROGRES ===== -->
+    <div class="progress-container">
+        <div class="progress-title">Progresul Aventurii Tale</div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">Sa incepem! Completeaza activitatile ca sa umpli bara!</div>
+    </div>
+
+    <!-- ===== INTRO ===== -->
+    <div class="fun-fact">
+        <div class="fun-fact-icon">&#x1F4D6;</div>
+        <div class="fun-fact-text">In acest capitol, <strong>Oliver</strong> afla de la <strong>Matusa Dee</strong> cum s-a format Pamantul acum 4,5 miliarde de ani! Sistemul solar a inceput ca un nor urias de gaz si praf, iar apoi gravitatia a facut toata magia!</div>
+    </div>
+
+    <!-- ===== SECTIUNEA 1: TEST ===== -->
+    <div class="section quiz" id="quiz">
+        <div class="section-icon">&#x1F9E0;</div>
+        <h2>Timpul Testului!</h2>
+        <p style="text-align:center; font-size:1.2em; margin-bottom:20px; color:#666;">Citeste fiecare intrebare si alege raspunsul corect!</p>
+
+        <!-- Q1 -->
+        <div class="question-card">
+            <div class="question-number">1</div>
+            <div class="question-image">&#x1F467;</div>
+            <div class="question-text">Cum se numeste sora mai mica a lui Oliver?</div>
+            <div class="options" id="q1">
+                <div class="option" data-correct="false" onclick="checkAnswer(this, 'q1', false)">&#x1F338; Evie</div>
+                <div class="option" data-correct="true" onclick="checkAnswer(this, 'q1', true)">&#x1F31F; Veronica</div>
+                <div class="option" data-correct="false" onclick="checkAnswer(this, 'q1', false)">&#x1F33B; Sara</div>
+                <div class="option" data-correct="false" onclick="checkAnswer(this, 'q1', false)">&#x1F33A; Maria</div>
+            </div>
+            <div class="feedback" id="q1-fb"></div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="question-card">
+            <div class="question-number">2</div>
+            <div class="question-image">&#x1F466;</div>
+            <div class="question-text">Ce porecla a primit Oliver la scoala, inainte de incidentul cu voma?</div>
+            <div class="options" id="q2">
+                <div class="option" data-correct="false" onclick="checkAnswer(this, 'q2', false)">&#x26BD; Copilul sportiv</div>
+                <div class="option" data-correct="true" onclick="checkAnswer(this, 'q2', true)">&#x1F52C; Copilul de stiinta amuzant</div>
+                <div class="option" data-correct="false" onclick="checkAnswer(this, 'q2', false)">&#x1F4DA; Copilul cu carti</div>
+                <div class="option" data-correct="false" onclick="checkAnswer(this, 'q2', false)">&#x1F451; Copilul popular</div>
+            </div>
+            <div class="feedback" id="q2-fb"></div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="question-card">
+            <div class="question-number">3</div>
+            <div class="question-image">&#x1F30C;</div>
+            <div class="question-text">Ce era sistemul nostru solar acum 4,5 miliarde de ani?</div>
+            <div class="options" id="q3">
+                <div class="option" data-correct="false" onclick="checkAnswer(this, 'q3', false)">&#x1F30D; O planeta mare</div>
+                <div class="option" data-correct="false" onclick="checkAnswer(this, 'q3', false)">&#x1F30A; Un ocean</div>
+                <div class="option" data-correct="true" onclick="checkAnswer(this, 'q3', true)">&#x2601;&#xFE0F; Un nor de gaz si praf</div>
+                <div class="option" data-correct="false" onclick="checkAnswer(this, 'q3', false)">&#x1F30B; Un vulcan urias</div>
+            </div>
+            <div class="feedback" id="q3-fb"></div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="question-card">
+            <div class="question-number">4</div>
+            <div class="question-image">&#x1FA90;</div>
+            <div class="question-text">Ce forta a facut ca gazul si praful sa se stranga laolalta?</div>
+            <div class="options" id="q4">
+                <div class="option" data-correct="false" onclick="checkAnswer(this, 'q4', false)">&#x1F32C;&#xFE0F; Vantul</div>
+                <div class="option" data-correct="false" onclick="checkAnswer(this, 'q4', false)">&#x1F9F2; Magnetismul</div>
+                <div class="option" data-correct="true" onclick="checkAnswer(this, 'q4', true)">&#x1F31F; Gravitatia</div>
+                <div class="option" data-correct="false" onclick="checkAnswer(this, 'q4', false)">&#x26A1; Electricitatea</div>
+            </div>
+            <div class="feedback" id="q4-fb"></div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="question-card">
+            <div class="question-number">5</div>
+            <div class="question-image">&#x2B50;</div>
+            <div class="question-text">Ce s-a format primul in centrul norului de gaz?</div>
+            <div class="options" id="q5">
+                <div class="option" data-correct="false" onclick="checkAnswer(this, 'q5', false)">&#x1F30D; Pamantul</div>
+                <div class="option" data-correct="false" onclick="checkAnswer(this, 'q5', false)">&#x1F319; Luna</div>
+                <div class="option" data-correct="true" onclick="checkAnswer(this, 'q5', true)">&#x2600;&#xFE0F; Soarele</div>
+                <div class="option" data-correct="false" onclick="checkAnswer(this, 'q5', false)">&#x1FA90; Jupiter</div>
+            </div>
+            <div class="feedback" id="q5-fb"></div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="question-card">
+            <div class="question-number">6</div>
+            <div class="question-image">&#x1F95E;</div>
+            <div class="question-text">Cu ce compara Matusa Dee discul de gaz din spatiu?</div>
+            <div class="options" id="q6">
+                <div class="option" data-correct="false" onclick="checkAnswer(this, 'q6', false)">&#x1F355; Cu o pizza</div>
+                <div class="option" data-correct="true" onclick="checkAnswer(this, 'q6', true)">&#x1F95E; Cu o clatita</div>
+                <div class="option" data-correct="false" onclick="checkAnswer(this, 'q6', false)">&#x1F4BF; Cu o farfurie</div>
+                <div class="option" data-correct="false" onclick="checkAnswer(this, 'q6', false)">&#x1FA99; Cu o moneda</div>
+            </div>
+            <div class="feedback" id="q6-fb"></div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="question-card">
+            <div class="question-number">7</div>
+            <div class="question-image">&#x23F3;</div>
+            <div class="question-text">Cam cat a durat formarea planetelor?</div>
+            <div class="options" id="q7">
+                <div class="option" data-correct="false" onclick="checkAnswer(this, 'q7', false)">&#x1F4C5; 1 milion de ani</div>
+                <div class="option" data-correct="true" onclick="checkAnswer(this, 'q7', true)">&#x1F31F; 50-100 de milioane de ani</div>
+                <div class="option" data-correct="false" onclick="checkAnswer(this, 'q7', false)">&#x23F0; 1 an</div>
+                <div class="option" data-correct="false" onclick="checkAnswer(this, 'q7', false)">&#x1F4C6; 1000 de ani</div>
+            </div>
+            <div class="feedback" id="q7-fb"></div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="question-card">
+            <div class="question-number">8</div>
+            <div class="question-image">&#x1F319;</div>
+            <div class="question-text">Ce eveniment a dus la formarea Lunii?</div>
+            <div class="options" id="q8">
+                <div class="option" data-correct="false" onclick="checkAnswer(this, 'q8', false)">&#x1F30B; Un vulcan a erupt</div>
+                <div class="option" data-correct="true" onclick="checkAnswer(this, 'q8', true)">&#x1F4A5; O roca uriasa a lovit Pamantul</div>
+                <div class="option" data-correct="false" onclick="checkAnswer(this, 'q8', false)">&#x2600;&#xFE0F; Soarele a explodat</div>
+                <div class="option" data-correct="false" onclick="checkAnswer(this, 'q8', false)">&#x1F30D; Pamantul s-a rupt singur</div>
+            </div>
+            <div class="feedback" id="q8-fb"></div>
+        </div>
+
+        <div class="score-display" id="quizScore" style="display:none;">
+            <div>Scorul Tau: <span id="scoreNum">0</span> / 8</div>
+            <div class="score-stars" id="scoreStars"></div>
+        </div>
+    </div>
+
+    <!-- ===== SECTIUNEA 2: ORDONEAZA PASII ===== -->
+    <div class="section ordering" id="ordering">
+        <div class="section-icon">&#x1F522;</div>
+        <h2>Ordoneaza Pasii!</h2>
+        <p style="text-align:center; font-size:1.2em; margin-bottom:20px; color:#666;">Apasa pe pasi in ordinea corecta ca sa vezi cum s-au format planetele!</p>
+
+        <div id="stepsContainer"></div>
+
+        <div style="text-align:center; margin-top:15px;">
+            <span id="orderScore" style="font-weight:700; font-size:1.2em; color:#DAA520;">Pasi corecti: 0 / 6</span>
+        </div>
+    </div>
+
+    <!-- ===== SECTIUNEA 3: POTRIVESTE PERECHILE ===== -->
+    <div class="section matching" id="matching">
+        <div class="section-icon">&#x1F517;</div>
+        <h2>Potriveste Perechile!</h2>
+        <p style="text-align:center; font-size:1.2em; margin-bottom:20px; color:#666;">Apasa pe un element din stanga, apoi pe descrierea lui din dreapta!</p>
+
+        <div class="match-container">
+            <div class="match-column" id="matchLeft">
+                <h3>&#x1F449; Elemente</h3>
+                <div class="match-item" data-match="soarele" onclick="selectMatch(this, 'left')">
+                    <span class="emoji">&#x2600;&#xFE0F;</span> Soarele
+                </div>
+                <div class="match-item" data-match="pamantul" onclick="selectMatch(this, 'left')">
+                    <span class="emoji">&#x1F30D;</span> Pamantul
+                </div>
+                <div class="match-item" data-match="luna" onclick="selectMatch(this, 'left')">
+                    <span class="emoji">&#x1F319;</span> Luna
+                </div>
+                <div class="match-item" data-match="asteroizi" onclick="selectMatch(this, 'left')">
+                    <span class="emoji">&#x2604;&#xFE0F;</span> Asteroizi
+                </div>
+            </div>
+            <div class="match-column" id="matchRight">
+                <h3>&#x1F448; Descrieri</h3>
+                <div class="match-item" data-match="asteroizi" onclick="selectMatch(this, 'right')">
+                    <span class="emoji">&#x1F4A5;</span> Roci uriase care zburau prin spatiu
+                </div>
+                <div class="match-item" data-match="soarele" onclick="selectMatch(this, 'right')">
+                    <span class="emoji">&#x2B50;</span> S-a format in centrul discului de gaz
+                </div>
+                <div class="match-item" data-match="luna" onclick="selectMatch(this, 'right')">
+                    <span class="emoji">&#x1F4AB;</span> S-a format dupa o ciocnire cu Pamantul
+                </div>
+                <div class="match-item" data-match="pamantul" onclick="selectMatch(this, 'right')">
+                    <span class="emoji">&#x1F3E0;</span> Planeta noastra, unde locuim noi
+                </div>
+            </div>
+        </div>
+        <div style="text-align:center; margin-top:15px;">
+            <span id="matchScore" style="font-weight:700; font-size:1.2em; color:#228B22;">Potrivite: 0 / 4</span>
+        </div>
+    </div>
+
+    <!-- ===== SECTIUNEA 4: CUVANTUL MISTERIOS ===== -->
+    <div class="section mystery" id="mystery">
+        <div class="section-icon">&#x1F52E;</div>
+        <h2>Cuvantul Misterios!</h2>
+        <p style="text-align:center; font-size:1.2em; margin-bottom:10px; color:#666;">Ghiceste cuvantul secret, litera cu litera!</p>
+
+        <div class="mystery-image" id="mysteryEmoji">&#x1FA90;</div>
+        <div class="mystery-hint" id="mysteryHint">Indiciu: Forta care atrage lucrurile in spatiu si le face sa se stranga laolalta</div>
+
+        <div class="letter-boxes" id="letterBoxes"></div>
+
+        <div style="text-align:center; margin:15px 0;">
+            <span id="mysteryLives" style="font-size:1.5em;">Vieti: &#x2764;&#xFE0F;&#x2764;&#xFE0F;&#x2764;&#xFE0F;&#x2764;&#xFE0F;&#x2764;&#xFE0F;</span>
+        </div>
+
+        <div class="letter-keyboard" id="keyboard"></div>
+
+        <div id="mysteryResult" style="text-align:center; font-size:1.4em; font-weight:700; margin-top:15px;"></div>
+
+        <div style="text-align:center; margin-top:15px;">
+            <button onclick="nextMysteryWord()" id="nextWordBtn" style="display:none; background:#9370DB; color:white; border:none; border-radius:15px; padding:12px 30px; font-size:1.1em; font-family:'Fredoka One',cursive; cursor:pointer;">Urmatorul Cuvant &#x27A1;&#xFE0F;</button>
+        </div>
+    </div>
+
+    <!-- ===== SECTIUNEA 5: ADEVARAT SAU FALS ===== -->
+    <div class="section truefalse" id="truefalse">
+        <div class="section-icon">&#x2705; &#x274C;</div>
+        <h2>Adevarat sau Fals?</h2>
+        <p style="text-align:center; font-size:1.2em; margin-bottom:20px; color:#666;">Este ADEVARAT sau FALS? Gandeste-te bine!</p>
+
+        <div class="tf-card" id="tf1">
+            <div style="font-size:2em; margin-bottom:10px;">&#x1F466;&#x1F52C;</div>
+            <div class="tf-statement">Oliver a fost poreclit "copilul de stiinta amuzant" la scoala.</div>
+            <div class="tf-buttons">
+                <button class="tf-btn true-btn" onclick="checkTF(this, 'tf1', true, true)">&#x2705; ADEVARAT</button>
+                <button class="tf-btn false-btn" onclick="checkTF(this, 'tf1', false, true)">&#x274C; FALS</button>
+            </div>
+            <div class="tf-feedback" id="tf1-fb"></div>
+        </div>
+
+        <div class="tf-card" id="tf2">
+            <div style="font-size:2em; margin-bottom:10px;">&#x1F30C;&#x23F3;</div>
+            <div class="tf-statement">Sistemul solar s-a format acum 1 milion de ani.</div>
+            <div class="tf-buttons">
+                <button class="tf-btn true-btn" onclick="checkTF(this, 'tf2', true, false)">&#x2705; ADEVARAT</button>
+                <button class="tf-btn false-btn" onclick="checkTF(this, 'tf2', false, false)">&#x274C; FALS</button>
+            </div>
+            <div class="tf-feedback" id="tf2-fb"></div>
+        </div>
+
+        <div class="tf-card" id="tf3">
+            <div style="font-size:2em; margin-bottom:10px;">&#x1F319;&#x1F4A5;</div>
+            <div class="tf-statement">Luna s-a format cand o roca uriasa a lovit Pamantul.</div>
+            <div class="tf-buttons">
+                <button class="tf-btn true-btn" onclick="checkTF(this, 'tf3', true, true)">&#x2705; ADEVARAT</button>
+                <button class="tf-btn false-btn" onclick="checkTF(this, 'tf3', false, true)">&#x274C; FALS</button>
+            </div>
+            <div class="tf-feedback" id="tf3-fb"></div>
+        </div>
+
+        <div class="tf-card" id="tf4">
+            <div style="font-size:2em; margin-bottom:10px;">&#x1F469;&#x200D;&#x1F52C;&#x1F4D0;</div>
+            <div class="tf-statement">Matusa Dee este profesoara de matematica.</div>
+            <div class="tf-buttons">
+                <button class="tf-btn true-btn" onclick="checkTF(this, 'tf4', true, false)">&#x2705; ADEVARAT</button>
+                <button class="tf-btn false-btn" onclick="checkTF(this, 'tf4', false, false)">&#x274C; FALS</button>
+            </div>
+            <div class="tf-feedback" id="tf4-fb"></div>
+        </div>
+
+        <div class="tf-card" id="tf5">
+            <div style="font-size:2em; margin-bottom:10px;">&#x1F9EA;&#x1F3C6;</div>
+            <div class="tf-statement">Oliver a decis sa participe la targul de stiinta.</div>
+            <div class="tf-buttons">
+                <button class="tf-btn true-btn" onclick="checkTF(this, 'tf5', true, true)">&#x2705; ADEVARAT</button>
+                <button class="tf-btn false-btn" onclick="checkTF(this, 'tf5', false, true)">&#x274C; FALS</button>
+            </div>
+            <div class="tf-feedback" id="tf5-fb"></div>
+        </div>
+
+        <div class="score-display" id="tfScore" style="display:none;">
+            <div>Scor Adevarat/Fals: <span id="tfScoreNum">0</span> / 5</div>
+            <div class="score-stars" id="tfScoreStars"></div>
+        </div>
+    </div>
+
+    <!-- ===== SECTIUNEA 6: COMPLETEAZA POVESTEA ===== -->
+    <div class="section story" id="story">
+        <div class="section-icon">&#x270D;&#xFE0F;</div>
+        <h2>Completeaza Povestea!</h2>
+        <p style="text-align:center; font-size:1.2em; margin-bottom:20px; color:#666;">Apasa pe un spatiu gol, apoi apasa pe cuvantul potrivit!</p>
+
+        <div class="word-bank" id="wordBank">
+            <div class="bank-word" onclick="selectBankWord(this)">gravitatiei</div>
+            <div class="bank-word" onclick="selectBankWord(this)">gaz</div>
+            <div class="bank-word" onclick="selectBankWord(this)">clatita</div>
+            <div class="bank-word" onclick="selectBankWord(this)">Soarele</div>
+            <div class="bank-word" onclick="selectBankWord(this)">planete</div>
+            <div class="bank-word" onclick="selectBankWord(this)">Luna</div>
+            <div class="bank-word" onclick="selectBankWord(this)">4,5 miliarde</div>
+        </div>
+
+        <div class="story-area">
+            <div class="story-text">
+                &#x1F30C; Acum aproximativ <span class="story-blank" data-answer="4,5 miliarde" onclick="selectBlank(this)">______</span> de ani, sistemul nostru solar era doar un nor mare de <span class="story-blank" data-answer="gaz" onclick="selectBlank(this)">______</span> si praf. Datorita <span class="story-blank" data-answer="gravitatiei" onclick="selectBlank(this)">______</span>, norul s-a strans intr-un disc plat, ca o <span class="story-blank" data-answer="clatita" onclick="selectBlank(this)">______</span> &#x1F95E; spatiala! In centrul discului s-a format <span class="story-blank" data-answer="Soarele" onclick="selectBlank(this)">______</span> &#x2600;&#xFE0F;. Apoi, praful s-a adunat in pietre si bolovani, care au crescut pana au devenit <span class="story-blank" data-answer="planete" onclick="selectBlank(this)">______</span> &#x1FA90;. Mai tarziu, o roca uriasa a lovit Pamantul si asa s-a format <span class="story-blank" data-answer="Luna" onclick="selectBlank(this)">______</span> &#x1F319;!
+            </div>
+        </div>
+
+        <div style="text-align:center; margin-top:15px;">
+            <button onclick="checkStory()" style="background:#00CED1; color:white; border:none; border-radius:15px; padding:12px 30px; font-size:1.1em; font-family:'Fredoka One',cursive; cursor:pointer;">Verifica Povestea! &#x2728;</button>
+            <div id="storyResult" style="font-size:1.3em; font-weight:700; margin-top:15px;"></div>
+        </div>
+    </div>
+
+    <!-- ===== SECTIUNEA 7: SCRIE RASPUNSUL ===== -->
+    <div class="section writing" id="writing">
+        <div class="section-icon">&#x270F;&#xFE0F;</div>
+        <h2>Scrie Raspunsul!</h2>
+        <p style="text-align:center; font-size:1.2em; margin-bottom:20px; color:#666;">Scrie raspunsul si apasa "Verifica!"</p>
+
+        <div class="write-card" id="w1">
+            <div class="question-text">&#x1FA90; 1. Cum se numeste forta care atrage lucrurile in spatiu?</div>
+            <input type="text" class="write-input" id="w1-input" placeholder="Scrie aici raspunsul...">
+            <button class="check-btn" onclick="checkWriteAnswer('w1')">Verifica! &#x2728;</button>
+            <div class="feedback" id="w1-fb"></div>
+            <div class="write-hint" id="w1-hint"></div>
+        </div>
+
+        <div class="write-card" id="w2">
+            <div class="question-text">&#x1F469;&#x200D;&#x1F52C; 2. Cum se numeste matusa lui Oliver?</div>
+            <input type="text" class="write-input" id="w2-input" placeholder="Scrie aici raspunsul...">
+            <button class="check-btn" onclick="checkWriteAnswer('w2')">Verifica! &#x2728;</button>
+            <div class="feedback" id="w2-fb"></div>
+            <div class="write-hint" id="w2-hint"></div>
+        </div>
+
+        <div class="write-card" id="w3">
+            <div class="question-text">&#x1F466; 3. Cum se numeste cel mai bun prieten al lui Oliver?</div>
+            <input type="text" class="write-input" id="w3-input" placeholder="Scrie aici raspunsul...">
+            <button class="check-btn" onclick="checkWriteAnswer('w3')">Verifica! &#x2728;</button>
+            <div class="feedback" id="w3-fb"></div>
+            <div class="write-hint" id="w3-hint"></div>
+        </div>
+
+        <div class="write-card" id="w4">
+            <div class="question-text">&#x1F3C6; 4. Ce eveniment de la scoala vrea Oliver sa castige?</div>
+            <input type="text" class="write-input" id="w4-input" placeholder="Scrie aici raspunsul...">
+            <button class="check-btn" onclick="checkWriteAnswer('w4')">Verifica! &#x2728;</button>
+            <div class="feedback" id="w4-fb"></div>
+            <div class="write-hint" id="w4-hint"></div>
+        </div>
+
+        <div class="score-display" id="writeScore" style="display:none;">
+            <div>Scor Raspunsuri: <span id="writeScoreNum">0</span> / 4</div>
+            <div class="score-stars" id="writeScoreStars"></div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Fereastra de Celebrare -->
+<div class="celebration" id="celebration">
+    <div class="celebration-content">
+        <h2>UIMITOR!</h2>
+        <div class="big-emoji">&#x1F389;&#x1FA90;&#x2B50;</div>
+        <p id="celebrationText">Ai terminat toate activitatile!</p>
+        <p>Esti un adevarat Explorator Spatial!</p>
+        <button class="close-btn" onclick="closeCelebration()">Continua sa Explorezi!</button>
+    </div>
+</div>
+
+<script>
+    // ===== PARTICULE DE STELE =====
+    function createStarParticles() {
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'star-particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 3 + 's';
+            particle.style.animationDuration = (2 + Math.random() * 4) + 's';
+            const size = (2 + Math.random() * 4) + 'px';
+            particle.style.width = size;
+            particle.style.height = size;
+            if (Math.random() > 0.5) {
+                particle.style.background = 'radial-gradient(circle, #FFFFFF, #EEEEEE)';
+            }
+            document.body.appendChild(particle);
+        }
+    }
+    createStarParticles();
+
+    // ===== NAVIGARE =====
+    function scrollToSection(id) {
+        document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ===== TOAST NOTIFICATION =====
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+        toast.innerHTML = message;
+        toast.classList.add('show');
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3000);
+    }
+
+    // ===== CONFETTI / EMOJI BURST =====
+    const spaceEmojis = ['&#x2B50;', '&#x1F680;', '&#x1FA90;', '&#x1F31F;', '&#x1F30D;', '&#x1F319;', '&#x2600;&#xFE0F;', '&#x2604;&#xFE0F;', '&#x1F4AB;'];
+
+    function burstConfetti() {
+        for (let i = 0; i < 12; i++) {
+            const piece = document.createElement('div');
+            piece.className = 'confetti-piece';
+            piece.innerHTML = spaceEmojis[Math.floor(Math.random() * spaceEmojis.length)];
+            piece.style.left = (20 + Math.random() * 60) + '%';
+            piece.style.top = (10 + Math.random() * 30) + '%';
+            piece.style.animationDelay = (Math.random() * 0.5) + 's';
+            document.body.appendChild(piece);
+            setTimeout(() => piece.remove(), 2500);
+        }
+    }
+
+    // ===== URMARIRE PROGRES =====
+    let completedActivities = new Set();
+    const totalActivities = 7;
+
+    function updateProgress(activity) {
+        completedActivities.add(activity);
+        const pct = Math.round((completedActivities.size / totalActivities) * 100);
+        document.getElementById('progressFill').style.width = pct + '%';
+        document.getElementById('progressText').textContent =
+            completedActivities.size === totalActivities
+                ? 'UAU! Ai completat totul! Esti un Expert Spatial!'
+                : completedActivities.size + ' din ' + totalActivities + ' activitati gata! Continua!';
+
+        // Show toast for section completion
+        const sectionNames = {
+            quiz: 'Testul',
+            ordering: 'Ordoneaza Pasii',
+            matching: 'Potriveste Perechile',
+            mystery: 'Cuvantul Misterios',
+            truefalse: 'Adevarat sau Fals',
+            story: 'Completeaza Povestea',
+            writing: 'Scrie Raspunsul'
+        };
+        showToast('&#x1F389; Ai completat: ' + (sectionNames[activity] || activity) + '!');
+
+        if (completedActivities.size === totalActivities) {
+            setTimeout(() => {
+                document.getElementById('celebration').classList.add('show');
+                burstConfetti();
+            }, 500);
+        }
+    }
+
+    // ===== SECTIUNEA 1: TEST =====
+    let quizScore = 0;
+    let quizAnswered = 0;
+    const totalQuestions = 8;
+
+    const correctMessages = [
+        "BRAVO! Ai nimerit! &#x1F31F;",
+        "SUPER! Corect! &#x1F389;",
+        "MINUNAT! Foarte bine! &#x1F3C6;",
+        "DA! Esti foarte destept! &#x1F9E0;",
+        "FANTASTIC! Raspuns corect! &#x2B50;",
+        "UAU! Perfect! &#x1F680;",
+        "GENIAL! Bravo tie! &#x1F4AA;"
+    ];
+
+    const wrongMessages = [
+        "Ups! Incearca sa citesti capitolul din nou! &#x1F4D6;",
+        "Nu chiar! Raspunsul e in poveste! &#x1F50D;",
+        "Aproape! Uita-te in carte din nou! &#x1F4DA;"
+    ];
+
+    function checkAnswer(el, qId, isCorrect) {
+        const options = document.querySelectorAll('#' + qId + ' .option');
+        const alreadyAnswered = Array.from(options).some(function(o) { return o.classList.contains('correct') || o.classList.contains('wrong'); });
+        if (alreadyAnswered) return;
+
+        const fb = document.getElementById(qId + '-fb');
+
+        if (isCorrect) {
+            el.classList.add('correct');
+            quizScore++;
+            fb.className = 'feedback show correct-fb';
+            fb.innerHTML = correctMessages[Math.floor(Math.random() * correctMessages.length)];
+            burstConfetti();
+        } else {
+            el.classList.add('wrong');
+            options.forEach(function(o) {
+                if (o.dataset.correct === 'true') o.classList.add('correct');
+            });
+            fb.className = 'feedback show wrong-fb';
+            fb.innerHTML = wrongMessages[Math.floor(Math.random() * wrongMessages.length)];
+        }
+
+        quizAnswered++;
+
+        if (quizAnswered === totalQuestions) {
+            const scoreEl = document.getElementById('quizScore');
+            scoreEl.style.display = 'block';
+            document.getElementById('scoreNum').textContent = quizScore;
+            let stars = '';
+            for (let i = 0; i < quizScore; i++) stars += '&#x2B50;';
+            document.getElementById('scoreStars').innerHTML = stars || '&#x1F4AA; Incearca sa citesti capitolul!';
+            scoreEl.scrollIntoView({ behavior: 'smooth' });
+            updateProgress('quiz');
+        }
+    }
+
+    // ===== SECTIUNEA 2: ORDONEAZA PASII =====
+    const correctOrder = [
+        "Un nor urias de gaz si praf plutea in spatiu",
+        "Norul s-a strans intr-un disc plat (clatita spatiala!)",
+        "Soarele s-a format in centrul discului",
+        "S-au format inele de gaz in jurul Soarelui",
+        "Praful s-a lipit in pietre, apoi in bolovani mari",
+        "Bolovanii au crescut si au devenit planete!"
+    ];
+    const stepEmojis = ['&#x2601;&#xFE0F;', '&#x1F95E;', '&#x2600;&#xFE0F;', '&#x1F4AB;', '&#x1FAA8;', '&#x1FA90;'];
+    let currentStep = 0;
+
+    function initOrdering() {
+        const container = document.getElementById('stepsContainer');
+        container.innerHTML = '';
+
+        // Shuffle indices
+        let indices = [0, 1, 2, 3, 4, 5];
+        for (let i = indices.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = indices[i];
+            indices[i] = indices[j];
+            indices[j] = tmp;
+        }
+
+        indices.forEach(function(idx) {
+            const div = document.createElement('div');
+            div.className = 'step-item';
+            div.dataset.stepIndex = idx;
+            div.innerHTML = '<div class="step-number">?</div><span>' + stepEmojis[idx] + ' ' + correctOrder[idx] + '</span>';
+            div.onclick = function() { clickStep(div, idx); };
+            container.appendChild(div);
+        });
+    }
+
+    function clickStep(el, idx) {
+        if (el.classList.contains('step-correct') || el.classList.contains('step-wrong')) return;
+
+        if (idx === currentStep) {
+            el.classList.add('step-correct');
+            el.querySelector('.step-number').textContent = currentStep + 1;
+            currentStep++;
+            burstConfetti();
+            document.getElementById('orderScore').textContent = 'Pasi corecti: ' + currentStep + ' / 6';
+
+            if (currentStep === 6) {
+                updateProgress('ordering');
+            }
+        } else {
+            el.classList.add('step-wrong');
+            setTimeout(function() {
+                el.classList.remove('step-wrong');
+            }, 800);
+        }
+    }
+
+    initOrdering();
+
+    // ===== SECTIUNEA 3: POTRIVESTE PERECHILE =====
+    let matchSelected = { left: null, right: null };
+    let matchCount = 0;
+
+    function selectMatch(el, side) {
+        if (el.classList.contains('matched')) return;
+
+        if (matchSelected[side]) {
+            matchSelected[side].classList.remove('selected-match');
+        }
+
+        el.classList.add('selected-match');
+        matchSelected[side] = el;
+
+        if (matchSelected.left && matchSelected.right) {
+            if (matchSelected.left.dataset.match === matchSelected.right.dataset.match) {
+                matchSelected.left.classList.add('matched');
+                matchSelected.right.classList.add('matched');
+                matchSelected.left.classList.remove('selected-match');
+                matchSelected.right.classList.remove('selected-match');
+                matchCount++;
+                document.getElementById('matchScore').textContent = 'Potrivite: ' + matchCount + ' / 4';
+                matchSelected = { left: null, right: null };
+                burstConfetti();
+
+                if (matchCount === 4) {
+                    updateProgress('matching');
+                }
+            } else {
+                var l = matchSelected.left;
+                var r = matchSelected.right;
+                l.style.borderColor = '#FF6347';
+                r.style.borderColor = '#FF6347';
+                setTimeout(function() {
+                    l.classList.remove('selected-match');
+                    r.classList.remove('selected-match');
+                    l.style.borderColor = '#90EE90';
+                    r.style.borderColor = '#90EE90';
+                    matchSelected = { left: null, right: null };
+                }, 600);
+            }
+        }
+    }
+
+    // Shuffle right column on page load
+    function initMatching() {
+        var rightCol = document.getElementById('matchRight');
+        var header = rightCol.querySelector('h3');
+        var items = Array.from(rightCol.querySelectorAll('.match-item'));
+
+        // Fisher-Yates shuffle
+        for (var i = items.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var tmp = items[i];
+            items[i] = items[j];
+            items[j] = tmp;
+        }
+
+        // Clear and re-append
+        rightCol.innerHTML = '';
+        rightCol.appendChild(header);
+        items.forEach(function(item) {
+            rightCol.appendChild(item);
+        });
+    }
+    initMatching();
+
+    // ===== SECTIUNEA 4: CUVANTUL MISTERIOS =====
+    const mysteryWords = [
+        { word: 'GRAVITATIA', hint: 'Forta care atrage lucrurile in spatiu si le face sa se stranga laolalta', emoji: '&#x1FA90;' },
+        { word: 'LUNA', hint: 'S-a format cand o roca uriasa a lovit Pamantul', emoji: '&#x1F319;' },
+        { word: 'SOARELE', hint: 'S-a format in centrul discului de gaz si praf', emoji: '&#x2600;&#xFE0F;' },
+    ];
+    let currentMysteryIdx = 0;
+    let mysteryLives = 5;
+    let guessedLetters = new Set();
+    let mysteryWins = 0;
+
+    function initMysteryWord() {
+        const data = mysteryWords[currentMysteryIdx];
+        var word = data.word;
+        var hint = data.hint;
+        var emoji = data.emoji;
+        mysteryLives = 5;
+        guessedLetters = new Set();
+
+        document.getElementById('mysteryEmoji').innerHTML = emoji;
+        document.getElementById('mysteryHint').textContent = 'Indiciu: ' + hint;
+        document.getElementById('mysteryLives').innerHTML = 'Vieti: ' + '&#x2764;&#xFE0F;'.repeat(mysteryLives);
+        document.getElementById('mysteryResult').textContent = '';
+        document.getElementById('nextWordBtn').style.display = 'none';
+
+        var boxesContainer = document.getElementById('letterBoxes');
+        boxesContainer.innerHTML = '';
+        for (var i = 0; i < word.length; i++) {
+            var box = document.createElement('div');
+            box.className = 'letter-box';
+            box.id = 'lb-' + i;
+            box.textContent = '';
+            boxesContainer.appendChild(box);
+        }
+
+        var kb = document.getElementById('keyboard');
+        kb.innerHTML = '';
+        'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(function(letter) {
+            var btn = document.createElement('button');
+            btn.className = 'key-btn';
+            btn.textContent = letter;
+            btn.onclick = function() { guessLetter(letter, btn); };
+            kb.appendChild(btn);
+        });
+    }
+
+    function guessLetter(letter, btn) {
+        if (guessedLetters.has(letter)) return;
+        guessedLetters.add(letter);
+        btn.classList.add('used');
+
+        var word = mysteryWords[currentMysteryIdx].word;
+        var found = false;
+
+        for (var i = 0; i < word.length; i++) {
+            if (word[i] === letter) {
+                var box = document.getElementById('lb-' + i);
+                box.textContent = letter;
+                box.classList.add('filled');
+                found = true;
+            }
+        }
+
+        if (!found) {
+            mysteryLives--;
+            var hearts = '';
+            for (var i = 0; i < mysteryLives; i++) hearts += '&#x2764;&#xFE0F;';
+            for (var i = mysteryLives; i < 5; i++) hearts += '&#x1F494;';
+            document.getElementById('mysteryLives').innerHTML = 'Vieti: ' + hearts;
+            btn.style.background = '#FFB6B6';
+        } else {
+            btn.style.background = '#90EE90';
+            burstConfetti();
+        }
+
+        var allRevealed = true;
+        for (var i = 0; i < word.length; i++) {
+            if (!document.getElementById('lb-' + i).textContent) {
+                allRevealed = false;
+                break;
+            }
+        }
+
+        if (allRevealed) {
+            document.getElementById('mysteryResult').innerHTML = '&#x1F389; BRAVO! Ai ghicit! Cuvantul este <strong>' + word + '</strong>!';
+            mysteryWins++;
+            showNextWordBtn();
+        } else if (mysteryLives <= 0) {
+            for (var i = 0; i < word.length; i++) {
+                var box = document.getElementById('lb-' + i);
+                if (!box.textContent) {
+                    box.textContent = word[i];
+                    box.style.background = '#FFB6B6';
+                }
+            }
+            document.getElementById('mysteryResult').innerHTML = '&#x1F62E; Cuvantul era <strong>' + word + '</strong>! Buna incercare!';
+            showNextWordBtn();
+        }
+    }
+
+    function showNextWordBtn() {
+        if (currentMysteryIdx < mysteryWords.length - 1) {
+            document.getElementById('nextWordBtn').style.display = 'inline-block';
+        } else {
+            updateProgress('mystery');
+        }
+        document.querySelectorAll('.key-btn').forEach(function(b) { b.classList.add('used'); });
+    }
+
+    function nextMysteryWord() {
+        currentMysteryIdx++;
+        if (currentMysteryIdx < mysteryWords.length) {
+            initMysteryWord();
+        }
+    }
+
+    initMysteryWord();
+
+    // ===== SECTIUNEA 5: ADEVARAT SAU FALS =====
+    let tfScore = 0;
+    let tfAnswered = 0;
+    const totalTF = 5;
+
+    const tfExplanations = {
+        tf1: { correct: "Da! Oliver era cunoscut ca 'copilul de stiinta amuzant'! &#x1F52C;", wrong: "De fapt, DA! Chiar asa era poreclit la scoala! &#x1F52C;" },
+        tf2: { correct: "Bravo! Sistemul solar s-a format acum 4,5 MILIARDE de ani, nu 1 milion! &#x1F30C;", wrong: "Ups! De fapt, s-a format acum 4,5 MILIARDE de ani! E mult mai vechi! &#x1F30C;" },
+        tf3: { correct: "Exact! O ciocnire uriasa a dus la formarea Lunii! &#x1F319;", wrong: "De fapt, ESTE adevarat! Luna s-a format dupa o ciocnire incredibila! &#x1F319;" },
+        tf4: { correct: "Corect! Matusa Dee este om de stiinta, nu profesoara de matematica! &#x1F469;&#x200D;&#x1F52C;", wrong: "Nu chiar! Matusa Dee este om de stiinta, nu profesoara de matematica! &#x1F469;&#x200D;&#x1F52C;" },
+        tf5: { correct: "Da! Oliver vrea sa castige targul de stiinta! &#x1F3C6;", wrong: "De fapt, DA! Oliver chiar s-a hotarat sa participe! &#x1F3C6;" }
+    };
+
+    function checkTF(btn, qId, isTrue, correctAnswer) {
+        var card = document.getElementById(qId);
+        var buttons = card.querySelectorAll('.tf-btn');
+        var alreadyAnswered = Array.from(buttons).some(function(b) { return b.classList.contains('correct-tf') || b.classList.contains('wrong-tf'); });
+        if (alreadyAnswered) return;
+
+        var fb = document.getElementById(qId + '-fb');
+        var isCorrect = (isTrue === correctAnswer);
+
+        if (isCorrect) {
+            btn.classList.add('correct-tf');
+            tfScore++;
+            fb.style.color = '#2E7D32';
+            fb.innerHTML = tfExplanations[qId].correct;
+            burstConfetti();
+        } else {
+            btn.classList.add('wrong-tf');
+            buttons.forEach(function(b) {
+                if (b !== btn) b.classList.add('correct-tf');
+            });
+            fb.style.color = '#C62828';
+            fb.innerHTML = tfExplanations[qId].wrong;
+        }
+
+        fb.classList.add('show');
+        tfAnswered++;
+
+        if (tfAnswered === totalTF) {
+            var scoreEl = document.getElementById('tfScore');
+            scoreEl.style.display = 'block';
+            document.getElementById('tfScoreNum').textContent = tfScore;
+            var stars = '';
+            for (var i = 0; i < tfScore; i++) stars += '&#x2B50;';
+            document.getElementById('tfScoreStars').innerHTML = stars || '&#x1F4AA; Incearca sa citesti capitolul din nou!';
+            updateProgress('truefalse');
+        }
+    }
+
+    // ===== SECTIUNEA 6: COMPLETEAZA POVESTEA =====
+    let selectedBlank = null;
+    let selectedWord = null;
+    let filledBlanks = 0;
+    const totalBlanks = 7;
+
+    function selectBlank(el) {
+        document.querySelectorAll('.story-blank').forEach(function(b) { b.style.background = ''; });
+        el.style.background = '#B0E0E6';
+        selectedBlank = el;
+
+        if (selectedWord) {
+            fillBlank();
+        }
+    }
+
+    function selectBankWord(el) {
+        if (el.classList.contains('used-word')) return;
+        document.querySelectorAll('.bank-word').forEach(function(w) { w.style.background = ''; });
+        el.style.background = '#B0E0E6';
+        selectedWord = el;
+
+        if (selectedBlank) {
+            fillBlank();
+        }
+    }
+
+    function fillBlank() {
+        if (selectedBlank && selectedWord) {
+            // If blank already has a word, release the old bank word
+            if (selectedBlank.classList.contains('filled-blank')) {
+                var oldText = selectedBlank.textContent.trim();
+                document.querySelectorAll('.bank-word').forEach(function(w) {
+                    if (w.textContent.trim() === oldText) {
+                        w.classList.remove('used-word');
+                    }
+                });
+            } else {
+                filledBlanks++;
+            }
+            selectedBlank.textContent = selectedWord.textContent;
+            selectedBlank.classList.add('filled-blank');
+            selectedWord.classList.add('used-word');
+
+            selectedBlank.style.background = '';
+            selectedWord.style.background = '';
+            selectedBlank = null;
+            selectedWord = null;
+        }
+    }
+
+    function checkStory() {
+        var blanks = document.querySelectorAll('.story-blank');
+        var correct = 0;
+
+        blanks.forEach(function(blank) {
+            if (blank.textContent.trim() === blank.dataset.answer) {
+                blank.style.background = '#90EE90';
+                blank.style.borderColor = '#32CD32';
+                correct++;
+            } else if (blank.textContent.trim() !== '______') {
+                blank.style.background = '#FFB6B6';
+                blank.style.borderColor = '#FF6347';
+            }
+        });
+
+        var result = document.getElementById('storyResult');
+        if (correct === totalBlanks) {
+            result.innerHTML = '&#x1F389; PERFECT! Ti-ai amintit toata povestea! &#x1F31F;';
+            result.style.color = '#2E7D32';
+            updateProgress('story');
+            burstConfetti();
+        } else {
+            result.innerHTML = 'Ai nimerit ' + correct + ' din ' + totalBlanks + '! Mai incearca! &#x1F4AA;';
+            result.style.color = '#FF6347';
+        }
+    }
+
+    // ===== SECTIUNEA 7: SCRIE RASPUNSUL =====
+    const writeAnswers = {
+        w1: ['gravitatia', 'gravitatie', 'gravitația', 'gravitatea', 'gravitatiei', 'gravitației'],
+        w2: ['dee', 'Dee', 'DEE'],
+        w3: ['sven', 'Sven', 'SVEN'],
+        w4: ['targul de stiinta', 'târgul de știință', 'targul de știință', 'targul de stiinta', 'targul de stiinte', 'târgul de stiinta', 'targul de stiință']
+    };
+
+    let writeScore = 0;
+    let writeAnswered = 0;
+    const totalWrite = 4;
+    let writeFailCounts = { w1: 0, w2: 0, w3: 0, w4: 0 };
+
+    function generateWriteHint(answer) {
+        if (answer.length <= 2) return answer[0] + '-';
+        var hint = answer[0];
+        for (var i = 1; i < answer.length - 1; i++) {
+            hint += answer[i] === ' ' ? ' ' : '-';
+        }
+        hint += answer[answer.length - 1];
+        return hint;
+    }
+
+    function checkWriteAnswer(qId) {
+        var input = document.getElementById(qId + '-input');
+        var fb = document.getElementById(qId + '-fb');
+        var answer = input.value.trim().toLowerCase();
+
+        if (!answer) return;
+
+        // Check if already answered correctly
+        if (input.classList.contains('input-correct')) return;
+
+        var acceptedAnswers = writeAnswers[qId].map(function(a) { return a.toLowerCase(); });
+        var isCorrect = acceptedAnswers.indexOf(answer) !== -1;
+
+        if (isCorrect) {
+            input.classList.remove('input-wrong');
+            input.classList.add('input-correct');
+            input.disabled = true;
+            fb.className = 'feedback show correct-fb';
+            fb.innerHTML = correctMessages[Math.floor(Math.random() * correctMessages.length)];
+            writeScore++;
+            writeAnswered++;
+            burstConfetti();
+        } else {
+            input.classList.add('input-wrong');
+            fb.className = 'feedback show wrong-fb';
+            fb.innerHTML = wrongMessages[Math.floor(Math.random() * wrongMessages.length)];
+            // Count as answered only on first wrong attempt if not already counted
+            if (!input.dataset.attempted) {
+                input.dataset.attempted = 'true';
+            }
+            // Track failed attempts and show hint after 3
+            writeFailCounts[qId] = (writeFailCounts[qId] || 0) + 1;
+            if (writeFailCounts[qId] >= 3) {
+                var hintEl = document.getElementById(qId + '-hint');
+                if (hintEl && !hintEl.classList.contains('show')) {
+                    var firstAnswer = writeAnswers[qId][0];
+                    hintEl.textContent = 'Indiciu: ' + generateWriteHint(firstAnswer);
+                    hintEl.classList.add('show');
+                }
+            }
+            return; // Let them try again
+        }
+
+        if (writeAnswered === totalWrite) {
+            var scoreEl = document.getElementById('writeScore');
+            scoreEl.style.display = 'block';
+            document.getElementById('writeScoreNum').textContent = writeScore;
+            var stars = '';
+            for (var i = 0; i < writeScore; i++) stars += '&#x2B50;';
+            document.getElementById('writeScoreStars').innerHTML = stars || '&#x1F4AA; Incearca din nou!';
+            updateProgress('writing');
+        }
+    }
+
+    // Allow Enter key to submit write answers
+    document.querySelectorAll('.write-input').forEach(function(input) {
+        input.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                var qId = input.id.replace('-input', '');
+                checkWriteAnswer(qId);
+            }
+        });
+    });
+
+    // ===== CELEBRARE =====
+    function closeCelebration() {
+        document.getElementById('celebration').classList.remove('show');
+    }
+</script>
+
+</body>
+</html>

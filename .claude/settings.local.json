@@ -1,7 +1,10 @@
 {
   "permissions": {
     "allow": [
-      "WebSearch"
+      "WebSearch",
+      "Bash(mkdir -p /Users/schiporvasile/repos/own_projects/miruna/vulcani/vulcani)",
+      "Bash(mv /Users/schiporvasile/repos/own_projects/miruna/vulcani/index.html /Users/schiporvasile/repos/own_projects/miruna/vulcani/vulcani/index.html)",
+      "Bash(find /Users/schiporvasile/repos/own_projects/miruna/vulcani -not -path */.git/* -not -path */.claude/* -not -path */.git -not -path */.claude)"
     ]
   }
 }
