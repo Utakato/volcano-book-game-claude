@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sapand spre Centrul Pamantului - Aventura lui Oliver!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Fredoka+One&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Neue', cursive, sans-serif;
+            background: linear-gradient(180deg, #87CEEB 0%, #98D98E 15%, #C19A6B 35%, #8B4513 55%, #B22222 75%, #FF8C00 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .dirt-particle {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #8B4513, #654321);
+            animation: dirt-fall 5s linear infinite;
+            opacity: 0.6;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes dirt-fall {
+            0% { transform: translateY(-20vh) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(120vh) rotate(360deg); opacity: 0.3; }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .earth-svg {
+            width: 280px;
+            height: 280px;
+            margin: 0 auto 20px;
+            display: block;
+        }
+
+        .header h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3em;
+            color: #8B4513;
+            text-shadow: 3px 3px 0px #5D2F0A, 6px 6px 0px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+            animation: title-bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes title-bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .header h2 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.5em;
+            color: #A0522D;
+        }
+
+        .header .subtitle {
+            font-size: 1.2em;
+            color: #555;
+            margin-top: 10px;
+            background: rgba(255,255,255,0.8);
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .section {
+            background: white;
+            border-radius: 30px;
+            padding: 35px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border: 4px solid transparent;
+            transition: transform 0.3s, border-color 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+        }
+
+        .section.quiz { border-color: #FF6347; }
+        .section.game { border-color: #FFD700; }
+        .section.matching { border-color: #32CD32; }
+        .section.mystery { border-color: #9370DB; }
+        .section.coloring { border-color: #FF69B4; }
+        .section.story { border-color: #00CED1; }
+
+        .section-icon {
+            font-size: 3em;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .section h2 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2em;
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 4px dashed;
+        }
+
+        .section.quiz h2 { color: #FF6347; border-color: #FFB6A8; }
+        .section.game h2 { color: #DAA520; border-color: #FFE888; }
+        .section.matching h2 { color: #228B22; border-color: #90EE90; }
+        .section.mystery h2 { color: #7B2D8E; border-color: #D8A8E8; }
+        .section.coloring h2 { color: #FF1493; border-color: #FFB6D9; }
+        .section.story h2 { color: #008B8B; border-color: #7FFFD4; }
+
+        .question-card {
+            background: linear-gradient(135deg, #FFF5F0, #FFFFFF);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 6px solid #FF6347;
+            position: relative;
+        }
+
+        .question-number {
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: #FF6347;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.3em;
+            box-shadow: 0 3px 10px rgba(255,99,71,0.4);
+        }
+
+        .question-text {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+            padding-top: 10px;
+            line-height: 1.4;
+        }
+
+        .question-image {
+            text-align: center;
+            font-size: 3em;
+            margin: 10px 0;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .option {
+            background: white;
+            border: 3px solid #E0E0E0;
+            border-radius: 15px;
+            padding: 15px;
+            font-size: 1.15em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            font-family: 'Comic Neue', cursive;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 60px;
+        }
+
+        .option:hover {
+            transform: scale(1.05);
+            border-color: #FF6347;
+            background: #FFF5F0;
+        }
+
+        .option.correct {
+            background: linear-gradient(135deg, #90EE90, #98FB98) !important;
+            border-color: #32CD32 !important;
+            animation: correct-pulse 0.5s ease;
+        }
+
+        .option.wrong {
+            background: linear-gradient(135deg, #FFB6B6, #FFC0C0) !important;
+            border-color: #FF6347 !important;
+            animation: wrong-shake 0.5s ease;
+        }
+
+        @keyframes correct-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes wrong-shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .feedback {
+            text-align: center;
+            font-size: 1.4em;
+            font-weight: 700;
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 15px;
+            display: none;
+        }
+
+        .feedback.show { display: block; animation: fadeIn 0.5s; }
+        .feedback.correct-fb { background: #E8F5E9; color: #2E7D32; }
+        .feedback.wrong-fb { background: #FFEBEE; color: #C62828; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .score-display {
+            text-align: center;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8em;
+            color: #FF6347;
+            margin: 20px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #FFF5F0, #FFEEDD);
+            border-radius: 20px;
+        }
+
+        .score-stars {
+            font-size: 2em;
+            margin-top: 10px;
+        }
+
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 4px;
+            max-width: 500px;
+            margin: 20px auto;
+        }
+
+        .word-cell {
+            width: 100%;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+            font-weight: 700;
+            background: #FFFACD;
+            border: 2px solid #DAA520;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            user-select: none;
+            font-family: 'Comic Neue', cursive;
+        }
+
+        .word-cell:hover {
+            background: #FFE44D;
+            transform: scale(1.1);
+        }
+
+        .word-cell.selected {
+            background: #FFD700;
+            border-color: #B8860B;
+            transform: scale(1.1);
+        }
+
+        .word-cell.found {
+            background: linear-gradient(135deg, #90EE90, #7CFC00);
+            border-color: #228B22;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .word-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .word-tag {
+            background: white;
+            border: 3px solid #DAA520;
+            border-radius: 25px;
+            padding: 8px 20px;
+            font-size: 1.1em;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .word-tag.found-word {
+            background: #90EE90;
+            border-color: #228B22;
+            text-decoration: line-through;
+        }
+
+        .match-container {
+            display: flex;
+            justify-content: space-around;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .match-column {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .match-column h3 {
+            text-align: center;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.3em;
+            color: #228B22;
+            margin-bottom: 10px;
+        }
+
+        .match-item {
+            background: white;
+            border: 3px solid #90EE90;
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.15em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .match-item:hover {
+            transform: scale(1.05);
+            background: #F0FFF0;
+        }
+
+        .match-item.selected-match {
+            background: #90EE90;
+            border-color: #228B22;
+            box-shadow: 0 0 15px rgba(50,205,50,0.4);
+        }
+
+        .match-item.matched {
+            background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+            border-color: #4CAF50;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .match-item .emoji {
+            font-size: 2em;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .mystery-image {
+            text-align: center;
+            font-size: 5em;
+            margin: 20px 0;
+        }
+
+        .mystery-hint {
+            text-align: center;
+            font-size: 1.2em;
+            color: #666;
+            margin: 15px 0;
+            font-style: italic;
+        }
+
+        .letter-boxes {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .letter-box {
+            width: 55px;
+            height: 60px;
+            border: 3px solid #9370DB;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            font-weight: 700;
+            font-family: 'Fredoka One', cursive;
+            background: white;
+            color: #7B2D8E;
+            transition: all 0.3s;
+        }
+
+        .letter-box.filled {
+            background: linear-gradient(135deg, #E8D5F5, #D8BFE8);
+            border-color: #7B2D8E;
+            animation: pop-in 0.3s ease;
+        }
+
+        @keyframes pop-in {
+            0% { transform: scale(0.5); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .letter-keyboard {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 20px 0;
+        }
+
+        .key-btn {
+            width: 45px;
+            height: 50px;
+            border: 3px solid #9370DB;
+            border-radius: 10px;
+            background: white;
+            font-size: 1.3em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Comic Neue', cursive;
+            color: #333;
+        }
+
+        .key-btn:hover {
+            background: #E8D5F5;
+            transform: scale(1.1);
+        }
+
+        .key-btn.used {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .tf-card {
+            background: linear-gradient(135deg, #FFF0F5, #FFFFFF);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 6px solid #FF69B4;
+            text-align: center;
+        }
+
+        .tf-statement {
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .tf-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .tf-btn {
+            padding: 15px 40px;
+            border: 4px solid;
+            border-radius: 20px;
+            font-size: 1.4em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Fredoka One', cursive;
+            min-width: 140px;
+        }
+
+        .tf-btn.true-btn {
+            background: #E8F5E9;
+            border-color: #4CAF50;
+            color: #2E7D32;
+        }
+
+        .tf-btn.false-btn {
+            background: #FFEBEE;
+            border-color: #F44336;
+            color: #C62828;
+        }
+
+        .tf-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .tf-btn.correct-tf {
+            background: #4CAF50 !important;
+            color: white !important;
+            animation: correct-pulse 0.5s;
+        }
+
+        .tf-btn.wrong-tf {
+            background: #F44336 !important;
+            color: white !important;
+            animation: wrong-shake 0.5s;
+        }
+
+        .tf-feedback {
+            margin-top: 15px;
+            font-size: 1.2em;
+            font-weight: 700;
+            display: none;
+        }
+
+        .tf-feedback.show { display: block; }
+
+        .story-area {
+            background: #FFFFF0;
+            border: 3px dashed #00CED1;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .story-text {
+            font-size: 1.3em;
+            line-height: 2;
+            color: #333;
+        }
+
+        .story-blank {
+            display: inline-block;
+            min-width: 120px;
+            border-bottom: 3px solid #00CED1;
+            text-align: center;
+            padding: 2px 10px;
+            margin: 0 5px;
+            cursor: pointer;
+            font-weight: 700;
+            color: #008B8B;
+            transition: all 0.3s;
+        }
+
+        .story-blank:hover {
+            background: #E0FFFF;
+            border-radius: 8px;
+        }
+
+        .story-blank.filled-blank {
+            background: #E0FFFF;
+            border-radius: 8px;
+            border-bottom: 3px solid #008B8B;
+        }
+
+        .word-bank {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .bank-word {
+            background: white;
+            border: 3px solid #00CED1;
+            border-radius: 25px;
+            padding: 8px 20px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .bank-word:hover {
+            background: #E0FFFF;
+            transform: scale(1.1);
+        }
+
+        .bank-word.used-word {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .fun-fact {
+            background: linear-gradient(135deg, #FFF8DC, #FFEFD5);
+            border: 3px solid #FFD700;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .fun-fact-icon {
+            font-size: 3em;
+            flex-shrink: 0;
+        }
+
+        .fun-fact-text {
+            font-size: 1.15em;
+            line-height: 1.5;
+            font-weight: 700;
+        }
+
+        .progress-container {
+            background: white;
+            border-radius: 30px;
+            padding: 20px 30px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .progress-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.3em;
+            color: #8B4513;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #F0F0F0;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #87CEEB, #8B4513, #FF8C00, #B22222);
+            border-radius: 15px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .progress-text {
+            margin-top: 10px;
+            font-size: 1.1em;
+            font-weight: 700;
+            color: #666;
+        }
+
+        .teaser {
+            background: linear-gradient(135deg, #1a1a2e, #3a1a0e, #6e1a0a);
+            color: white;
+            border-radius: 30px;
+            padding: 40px;
+            margin: 30px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .teaser::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at 20% 80%, rgba(255,140,0,0.3), transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(178,34,34,0.3), transparent 50%);
+        }
+
+        .teaser h2 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2em;
+            color: #FFD700;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .teaser p {
+            font-size: 1.3em;
+            line-height: 1.6;
+            position: relative;
+            margin: 15px 0;
+        }
+
+        .teaser .teaser-question {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,215,0,0.5);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            font-size: 1.2em;
+        }
+
+        .celebration {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .celebration.show {
+            display: flex;
+        }
+
+        .celebration-content {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            text-align: center;
+            max-width: 500px;
+            animation: pop-in 0.5s ease;
+        }
+
+        .celebration-content h2 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.5em;
+            color: #8B4513;
+        }
+
+        .celebration-content .big-emoji {
+            font-size: 5em;
+            margin: 20px 0;
+        }
+
+        .celebration-content p {
+            font-size: 1.3em;
+            color: #666;
+            margin: 10px 0;
+        }
+
+        .close-btn {
+            background: #8B4513;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            font-family: 'Fredoka One', cursive;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.3s;
+        }
+
+        .close-btn:hover {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 600px) {
+            .header h1 { font-size: 2em; }
+            .options { grid-template-columns: 1fr; }
+            .section { padding: 20px; }
+            .match-container { flex-direction: column; }
+            .letter-box { width: 40px; height: 45px; font-size: 1.5em; }
+            .key-btn { width: 35px; height: 40px; font-size: 1em; }
+            .earth-svg { width: 220px; height: 220px; }
+        }
+
+        .nav-dots {
+            position: fixed;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        .nav-dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            border: 2px solid white;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .nav-dot:hover { transform: scale(1.3); }
+        .nav-dot.d1 { background: #FF6347; }
+        .nav-dot.d2 { background: #FFD700; }
+        .nav-dot.d3 { background: #32CD32; }
+        .nav-dot.d4 { background: #9370DB; }
+        .nav-dot.d5 { background: #FF69B4; }
+        .nav-dot.d6 { background: #00CED1; }
+
+        .back-link {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            background: rgba(255,255,255,0.9);
+            color: #8B4513;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1em;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            z-index: 100;
+            transition: transform 0.2s;
+        }
+
+        .back-link:hover { transform: scale(1.05); }
+
+        @media print {
+            body { background: white; }
+            .nav-dots, .dirt-particle, .back-link { display: none; }
+            .section { break-inside: avoid; box-shadow: none; border: 2px solid #ccc; }
+        }
+    </style>
+</head>
+<body>
+
+<a href="../" class="back-link">&#x2B05;&#xFE0F; Inapoi la Capitole</a>
+
+<!-- Puncte de navigare -->
+<div class="nav-dots">
+    <div class="nav-dot d1" onclick="scrollToSection('quiz')" title="Test"></div>
+    <div class="nav-dot d2" onclick="scrollToSection('wordsearch')" title="Cauta Cuvinte"></div>
+    <div class="nav-dot d3" onclick="scrollToSection('matching')" title="Potriveste Straturile"></div>
+    <div class="nav-dot d4" onclick="scrollToSection('mystery')" title="Cuvantul Misterios"></div>
+    <div class="nav-dot d5" onclick="scrollToSection('truefalse')" title="Adevarat sau Fals"></div>
+    <div class="nav-dot d6" onclick="scrollToSection('story')" title="Completeaza Povestea"></div>
+</div>
+
+<div class="container">
+
+    <!-- ===== HEADER ===== -->
+    <div class="header">
+        <svg class="earth-svg" viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg">
+            <!-- Half Earth showing layers -->
+            <defs>
+                <radialGradient id="coreGrad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#FFEC8B"/>
+                    <stop offset="60%" stop-color="#FF8C00"/>
+                    <stop offset="100%" stop-color="#B22222"/>
+                </radialGradient>
+            </defs>
+            <!-- Crust outer -->
+            <circle cx="140" cy="140" r="120" fill="#3CB371" stroke="#2E8B57" stroke-width="3"/>
+            <!-- Mantle -->
+            <circle cx="140" cy="140" r="95" fill="#CD853F" stroke="#8B4513" stroke-width="2"/>
+            <!-- Outer core -->
+            <circle cx="140" cy="140" r="55" fill="#FF8C00" stroke="#B22222" stroke-width="2">
+                <animate attributeName="r" values="55;58;55" dur="3s" repeatCount="indefinite"/>
+            </circle>
+            <!-- Inner core -->
+            <circle cx="140" cy="140" r="25" fill="url(#coreGrad)">
+                <animate attributeName="r" values="25;28;25" dur="2s" repeatCount="indefinite"/>
+            </circle>
+            <!-- Cute boy with shovel on top -->
+            <circle cx="140" cy="14" r="10" fill="#FFE0BD"/>
+            <path d="M 130 8 Q 140 0 150 8 L 148 14 L 132 14 Z" fill="#D2691E"/>
+            <rect x="135" y="22" width="10" height="14" fill="#4682B4" rx="2"/>
+            <line x1="148" y1="26" x2="160" y2="40" stroke="#8B4513" stroke-width="2"/>
+            <polygon points="158,40 165,38 165,46 158,44" fill="#A9A9A9"/>
+            <!-- Lava bubbles -->
+            <circle cx="115" cy="130" r="3" fill="#FFD700" opacity="0.8">
+                <animate attributeName="cy" values="130;100;130" dur="2.5s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0.8;0;0.8" dur="2.5s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="165" cy="160" r="2.5" fill="#FF6347" opacity="0.8">
+                <animate attributeName="cy" values="160;130;160" dur="3s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0.8;0;0.8" dur="3s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="155" cy="180" r="3" fill="#FFA500" opacity="0.8">
+                <animate attributeName="cy" values="180;150;180" dur="2.2s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0.8;0;0.8" dur="2.2s" repeatCount="indefinite"/>
+            </circle>
+            <!-- Labels -->
+            <text x="140" y="220" text-anchor="middle" font-family="Fredoka One, cursive" font-size="12" fill="#FFFACD" stroke="#5D2F0A" stroke-width="0.5">NUCLEU</text>
+            <text x="140" y="100" text-anchor="middle" font-family="Fredoka One, cursive" font-size="11" fill="#FFFACD" stroke="#5D2F0A" stroke-width="0.5">MANTAUA</text>
+        </svg>
+
+        <h1>Sapand spre Centrul Pamantului!</h1>
+        <h2>Capitolul 3: Aventura lui Oliver in Adancuri</h2>
+        <div class="subtitle">Descopera straturile misterioase ale Pamantului!</div>
+    </div>
+
+    <!-- ===== PROGRES ===== -->
+    <div class="progress-container">
+        <div class="progress-title">Cat de Adanc ai Sapat?</div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText">Sa incepem sa sapam! Completeaza activitatile ca sa ajungi la centrul Pamantului!</div>
+    </div>
+
+    <!-- ===== INTRO ===== -->
+    <div class="fun-fact">
+        <div class="fun-fact-icon">&#x1F4D6;</div>
+        <div class="fun-fact-text">In acest capitol, <strong>Oliver</strong> merge in camping cu <strong>Matusa Dee</strong> - care nu e doar vulcanolog, ci si <strong>geofizician</strong> (un om de stiinta care studiaza Pamantul)! El trebuie sa sape o groapa si se intreaba: ce-ar fi sa sap pana in cealalta parte a Pamantului?!</div>
+    </div>
+
+    <!-- ===== TEST ===== -->
+    <div class="section quiz" id="quiz">
+        <div class="section-icon">&#x1F9E0;</div>
+        <h2>Timpul Testului!</h2>
+        <p style="text-align:center; font-size:1.2em; margin-bottom:20px; color:#666;">Citeste fiecare intrebare si alege raspunsul corect!</p>
+
+        <!-- Q1 -->
+        <div class="question-card">
+            <div class="question-number">1</div>
+            <div class="question-image">&#x1F9D1;&#x200D;&#x1F52C;</div>
+            <div class="question-text">Pe langa vulcanolog, ce mai este Matusa Dee?</div>
+            <div class="options" id="q1">
+                <div class="option" onclick="checkAnswer(this, 'q1', false)">&#x1F468;&#x200D;&#x1F373; Bucatar</div>
+                <div class="option" onclick="checkAnswer(this, 'q1', true)">&#x1F30D; Geofizician</div>
+                <div class="option" onclick="checkAnswer(this, 'q1', false)">&#x1F680; Astronaut</div>
+                <div class="option" onclick="checkAnswer(this, 'q1', false)">&#x1F3A8; Pictor</div>
+            </div>
+            <div class="feedback" id="q1-fb"></div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="question-card">
+            <div class="question-number">2</div>
+            <div class="question-image">&#x1F3D5;&#xFE0F;</div>
+            <div class="question-text">De ce a trebuit Oliver sa sape o groapa in padure?</div>
+            <div class="options" id="q2">
+                <div class="option" onclick="checkAnswer(this, 'q2', false)">&#x1F4B0; Sa caute comori</div>
+                <div class="option" onclick="checkAnswer(this, 'q2', false)">&#x1F33B; Sa planteze o floare</div>
+                <div class="option" onclick="checkAnswer(this, 'q2', true)">&#x1F6BD; Sa mearga la toaleta</div>
+                <div class="option" onclick="checkAnswer(this, 'q2', false)">&#x1F436; Sa ascunda un os</div>
+            </div>
+            <div class="feedback" id="q2-fb"></div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="question-card">
+            <div class="question-number">3</div>
+            <div class="question-image">&#x1F30D;</div>
+            <div class="question-text">Cati kilometri ai avea de sapat ca sa ajungi in cealalta parte a Pamantului?</div>
+            <div class="options" id="q3">
+                <div class="option" onclick="checkAnswer(this, 'q3', false)">&#x1F4CF; 100 km</div>
+                <div class="option" onclick="checkAnswer(this, 'q3', false)">&#x1F4CF; 1.000 km</div>
+                <div class="option" onclick="checkAnswer(this, 'q3', true)">&#x1F4CF; Aprox. 12.714 km</div>
+                <div class="option" onclick="checkAnswer(this, 'q3', false)">&#x1F4CF; 1.000.000 km</div>
+            </div>
+            <div class="feedback" id="q3-fb"></div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="question-card">
+            <div class="question-number">4</div>
+            <div class="question-image">&#x1F95A;</div>
+            <div class="question-text">Cu ce a comparat Oliver scoarta Pamantului?</div>
+            <div class="options" id="q4">
+                <div class="option" onclick="checkAnswer(this, 'q4', true)">&#x1F95A; O coaja de ou</div>
+                <div class="option" onclick="checkAnswer(this, 'q4', false)">&#x1F35E; O felie de paine</div>
+                <div class="option" onclick="checkAnswer(this, 'q4', false)">&#x1F36B; Un baton de ciocolata</div>
+                <div class="option" onclick="checkAnswer(this, 'q4', false)">&#x1F9C0; O bucata de branza</div>
+            </div>
+            <div class="feedback" id="q4-fb"></div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="question-card">
+            <div class="question-number">5</div>
+            <div class="question-image">&#x1F9CB;</div>
+            <div class="question-text">Cu ce a comparat matusa Pamantul ca sa explice straturile?</div>
+            <div class="options" id="q5">
+                <div class="option" onclick="checkAnswer(this, 'q5', false)">&#x1F354; Un hamburger</div>
+                <div class="option" onclick="checkAnswer(this, 'q5', true)">&#x1F9CB; Un ceai cu perle</div>
+                <div class="option" onclick="checkAnswer(this, 'q5', false)">&#x1F368; Inghetata</div>
+                <div class="option" onclick="checkAnswer(this, 'q5', false)">&#x1F35D; Spaghete</div>
+            </div>
+            <div class="feedback" id="q5-fb"></div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="question-card">
+            <div class="question-number">6</div>
+            <div class="question-image">&#x1F525;</div>
+            <div class="question-text">Cat de fierbinte este nucleul Pamantului?</div>
+            <div class="options" id="q6">
+                <div class="option" onclick="checkAnswer(this, 'q6', false)">&#x1F321;&#xFE0F; 100&deg;C - cat apa fierbinte</div>
+                <div class="option" onclick="checkAnswer(this, 'q6', false)">&#x1F321;&#xFE0F; 500&deg;C - cat un cuptor</div>
+                <div class="option" onclick="checkAnswer(this, 'q6', true)">&#x1F31E; 6.000&deg;C - cat suprafata Soarelui!</div>
+                <div class="option" onclick="checkAnswer(this, 'q6', false)">&#x1F9CA; Doar 15&deg;C - racoros</div>
+            </div>
+            <div class="feedback" id="q6-fb"></div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="question-card">
+            <div class="question-number">7</div>
+            <div class="question-image">&#x1F34E;</div>
+            <div class="question-text">Daca ai arunca un mar intr-o groapa de la Polul Nord la Polul Sud, ce s-ar intampla?</div>
+            <div class="options" id="q7">
+                <div class="option" onclick="checkAnswer(this, 'q7', false)">&#x1F525; S-ar topi imediat</div>
+                <div class="option" onclick="checkAnswer(this, 'q7', false)">&#x1F4A8; Ar zbura in spatiu</div>
+                <div class="option" onclick="checkAnswer(this, 'q7', true)">&#x1F501; Ar cadea pentru totdeauna dintr-o parte in alta</div>
+                <div class="option" onclick="checkAnswer(this, 'q7', false)">&#x1F4A7; S-ar transforma in apa</div>
+            </div>
+            <div class="feedback" id="q7-fb"></div>
+        </div>
+
+        <div class="score-display" id="quizScore" style="display:none;">
+            <div>Scorul Tau: <span id="scoreNum">0</span> / 7</div>
+            <div class="score-stars" id="scoreStars"></div>
+        </div>
+    </div>
+
+    <!-- ===== CAUTA CUVINTE ===== -->
+    <div class="section game" id="wordsearch">
+        <div class="section-icon">&#x1F50D;</div>
+        <h2>Cauta Cuvintele!</h2>
+        <p style="text-align:center; font-size:1.2em; margin-bottom:10px; color:#666;">Gaseste cuvintele ascunse din capitol! Apasa pe fiecare litera ca s-o selectezi.</p>
+
+        <div class="word-list" id="wordList">
+            <div class="word-tag" id="wt-SCOARTA">&#x1F95A; SCOARTA</div>
+            <div class="word-tag" id="wt-MANTAUA">&#x1F9C8; MANTAUA</div>
+            <div class="word-tag" id="wt-NUCLEU">&#x1F525; NUCLEU</div>
+            <div class="word-tag" id="wt-MAGMA">&#x1F30B; MAGMA</div>
+            <div class="word-tag" id="wt-FIER">&#x2699;&#xFE0F; FIER</div>
+            <div class="word-tag" id="wt-GROAPA">&#x1F573;&#xFE0F; GROAPA</div>
+            <div class="word-tag" id="wt-LOPATA">&#x26CF;&#xFE0F; LOPATA</div>
+            <div class="word-tag" id="wt-CAMPING">&#x26FA; CAMPING</div>
+        </div>
+
+        <div class="word-grid" id="wordGrid"></div>
+        <div style="text-align:center; margin-top:10px;">
+            <button onclick="clearWordSelection()" style="background:#FFD700; border:3px solid #DAA520; border-radius:10px; padding:8px 20px; font-size:1em; font-weight:700; cursor:pointer; font-family:'Comic Neue',cursive;">Sterge Selectia</button>
+            <span id="wsScore" style="margin-left:15px; font-weight:700; font-size:1.2em; color:#DAA520;">Gasite: 0 / 8</span>
+        </div>
+    </div>
+
+    <!-- ===== POTRIVESTE STRATURILE ===== -->
+    <div class="section matching" id="matching">
+        <div class="section-icon">&#x1F517;</div>
+        <h2>Potriveste Straturile Pamantului!</h2>
+        <p style="text-align:center; font-size:1.2em; margin-bottom:20px; color:#666;">Apasa pe un strat din stanga, apoi pe descrierea lui din dreapta!</p>
+
+        <div class="match-container">
+            <div class="match-column" id="matchLeft">
+                <h3>&#x1F449; Stratul</h3>
+                <div class="match-item" data-match="scoarta" onclick="selectMatch(this, 'left')">
+                    <span class="emoji">&#x1F95A;</span> Scoarta
+                </div>
+                <div class="match-item" data-match="manta" onclick="selectMatch(this, 'left')">
+                    <span class="emoji">&#x1F9C8;</span> Mantaua
+                </div>
+                <div class="match-item" data-match="nuclextern" onclick="selectMatch(this, 'left')">
+                    <span class="emoji">&#x1F30B;</span> Nucleu Exterior
+                </div>
+                <div class="match-item" data-match="nuclintern" onclick="selectMatch(this, 'left')">
+                    <span class="emoji">&#x2699;&#xFE0F;</span> Nucleu Interior
+                </div>
+            </div>
+            <div class="match-column" id="matchRight">
+                <h3>&#x1F448; Descrierea</h3>
+                <div class="match-item" data-match="nuclintern" onclick="selectMatch(this, 'right')">
+                    <span class="emoji">&#x1F3C0;</span> Bila solida de fier in centru
+                </div>
+                <div class="match-item" data-match="scoarta" onclick="selectMatch(this, 'right')">
+                    <span class="emoji">&#x1F95A;</span> Subtire ca o coaja de ou
+                </div>
+                <div class="match-item" data-match="nuclextern" onclick="selectMatch(this, 'right')">
+                    <span class="emoji">&#x1F30A;</span> Metal lichid si moale
+                </div>
+                <div class="match-item" data-match="manta" onclick="selectMatch(this, 'right')">
+                    <span class="emoji">&#x1FAA8;</span> 2.800 km de roci grele - de aici vine magma
+                </div>
+            </div>
+        </div>
+        <div style="text-align:center; margin-top:15px;">
+            <span id="matchScore" style="font-weight:700; font-size:1.2em; color:#228B22;">Potrivite: 0 / 4</span>
+        </div>
+    </div>
+
+    <!-- ===== CUVANTUL MISTERIOS ===== -->
+    <div class="section mystery" id="mystery">
+        <div class="section-icon">&#x1F52E;</div>
+        <h2>Cuvantul Misterios!</h2>
+        <p style="text-align:center; font-size:1.2em; margin-bottom:10px; color:#666;">Ghiceste cuvantul secret, litera cu litera!</p>
+
+        <div class="mystery-image" id="mysteryEmoji">&#x1F95A;</div>
+        <div class="mystery-hint" id="mysteryHint">Indiciu: Stratul de la suprafata Pamantului - subtire ca o coaja de ou</div>
+
+        <div class="letter-boxes" id="letterBoxes"></div>
+
+        <div style="text-align:center; margin:15px 0;">
+            <span id="mysteryLives" style="font-size:1.5em;">Vieti: &#x2764;&#xFE0F;&#x2764;&#xFE0F;&#x2764;&#xFE0F;&#x2764;&#xFE0F;&#x2764;&#xFE0F;</span>
+        </div>
+
+        <div class="letter-keyboard" id="keyboard"></div>
+
+        <div id="mysteryResult" style="text-align:center; font-size:1.4em; font-weight:700; margin-top:15px;"></div>
+
+        <div style="text-align:center; margin-top:15px;">
+            <button onclick="nextMysteryWord()" id="nextWordBtn" style="display:none; background:#9370DB; color:white; border:none; border-radius:15px; padding:12px 30px; font-size:1.1em; font-family:'Fredoka One',cursive; cursor:pointer;">Urmatorul Cuvant &#x27A1;&#xFE0F;</button>
+        </div>
+    </div>
+
+    <!-- ===== ADEVARAT SAU FALS ===== -->
+    <div class="section coloring" id="truefalse">
+        <div class="section-icon">&#x2705; &#x274C;</div>
+        <h2>Adevarat sau Fals?</h2>
+        <p style="text-align:center; font-size:1.2em; margin-bottom:20px; color:#666;">Este ADEVARAT sau FALS? Gandeste-te bine!</p>
+
+        <div class="tf-card" id="tf1">
+            <div style="font-size:2em; margin-bottom:10px;">&#x1F30D;</div>
+            <div class="tf-statement">Pamantul este perfect rotund, ca o minge de fotbal.</div>
+            <div class="tf-buttons">
+                <button class="tf-btn true-btn" onclick="checkTF(this, 'tf1', true, false)">&#x2705; ADEVARAT</button>
+                <button class="tf-btn false-btn" onclick="checkTF(this, 'tf1', false, false)">&#x274C; FALS</button>
+            </div>
+            <div class="tf-feedback" id="tf1-fb"></div>
+        </div>
+
+        <div class="tf-card" id="tf2">
+            <div style="font-size:2em; margin-bottom:10px;">&#x1F31E;&#x1F525;</div>
+            <div class="tf-statement">Centrul Pamantului este aproape la fel de fierbinte ca suprafata Soarelui.</div>
+            <div class="tf-buttons">
+                <button class="tf-btn true-btn" onclick="checkTF(this, 'tf2', true, true)">&#x2705; ADEVARAT</button>
+                <button class="tf-btn false-btn" onclick="checkTF(this, 'tf2', false, true)">&#x274C; FALS</button>
+            </div>
+            <div class="tf-feedback" id="tf2-fb"></div>
+        </div>
+
+        <div class="tf-card" id="tf3">
+            <div style="font-size:2em; margin-bottom:10px;">&#x1F34E;&#x1F501;</div>
+            <div class="tf-statement">Daca ai arunca un mar printr-o groapa de la pol la pol, ar cadea fara oprire dintr-o parte in alta.</div>
+            <div class="tf-buttons">
+                <button class="tf-btn true-btn" onclick="checkTF(this, 'tf3', true, true)">&#x2705; ADEVARAT</button>
+                <button class="tf-btn false-btn" onclick="checkTF(this, 'tf3', false, true)">&#x274C; FALS</button>
+            </div>
+            <div class="tf-feedback" id="tf3-fb"></div>
+        </div>
+
+        <div class="tf-card" id="tf4">
+            <div style="font-size:2em; margin-bottom:10px;">&#x1F32E;&#x1F35F;</div>
+            <div class="tf-statement">Oliver a mancat taco cu o seara inainte sa mearga in camping.</div>
+            <div class="tf-buttons">
+                <button class="tf-btn true-btn" onclick="checkTF(this, 'tf4', true, true)">&#x2705; ADEVARAT</button>
+                <button class="tf-btn false-btn" onclick="checkTF(this, 'tf4', false, true)">&#x274C; FALS</button>
+            </div>
+            <div class="tf-feedback" id="tf4-fb"></div>
+        </div>
+
+        <div class="tf-card" id="tf5">
+            <div style="font-size:2em; margin-bottom:10px;">&#x2699;&#xFE0F;&#x1F31F;</div>
+            <div class="tf-statement">Nucleul Pamantului este facut din zahar topit.</div>
+            <div class="tf-buttons">
+                <button class="tf-btn true-btn" onclick="checkTF(this, 'tf5', true, false)">&#x2705; ADEVARAT</button>
+                <button class="tf-btn false-btn" onclick="checkTF(this, 'tf5', false, false)">&#x274C; FALS</button>
+            </div>
+            <div class="tf-feedback" id="tf5-fb"></div>
+        </div>
+
+        <div class="score-display" id="tfScore" style="display:none;">
+            <div>Scor Adevarat/Fals: <span id="tfScoreNum">0</span> / 5</div>
+            <div class="score-stars" id="tfScoreStars"></div>
+        </div>
+    </div>
+
+    <!-- ===== COMPLETEAZA POVESTEA ===== -->
+    <div class="section story" id="story">
+        <div class="section-icon">&#x270D;&#xFE0F;</div>
+        <h2>Completeaza Povestea!</h2>
+        <p style="text-align:center; font-size:1.2em; margin-bottom:20px; color:#666;">Apasa pe un spatiu gol, apoi apasa pe cuvantul potrivit!</p>
+
+        <div class="word-bank" id="wordBank">
+            <div class="bank-word" onclick="selectBankWord(this)">Pamant</div>
+            <div class="bank-word" onclick="selectBankWord(this)">Dee</div>
+            <div class="bank-word" onclick="selectBankWord(this)">geofizician</div>
+            <div class="bank-word" onclick="selectBankWord(this)">camping</div>
+            <div class="bank-word" onclick="selectBankWord(this)">groapa</div>
+            <div class="bank-word" onclick="selectBankWord(this)">scoarta</div>
+            <div class="bank-word" onclick="selectBankWord(this)">fier</div>
+            <div class="bank-word" onclick="selectBankWord(this)">fierbinte</div>
+        </div>
+
+        <div class="story-area">
+            <div class="story-text">
+                &#x1F4D6; Oliver vroia sa scrie o carte despre <span class="story-blank" data-answer="Pamant" onclick="selectBlank(this)">______</span> &#x1F30D; pentru targul de stiinta. Matusa lui, <span class="story-blank" data-answer="Dee" onclick="selectBlank(this)">______</span> &#x1F469;, este experta in vulcani dar si <span class="story-blank" data-answer="geofizician" onclick="selectBlank(this)">______</span> &#x1F9D1;&#x200D;&#x1F52C;.
+                <br><br>
+                &#x26FA; Au mers impreuna in <span class="story-blank" data-answer="camping" onclick="selectBlank(this)">______</span> in salbaticie. Cand Oliver a vrut sa mearga la toaleta, a trebuit sa sape o <span class="story-blank" data-answer="groapa" onclick="selectBlank(this)">______</span> &#x26CF;&#xFE0F;!
+                <br><br>
+                &#x1F30D; Pamantul are mai multe straturi: la suprafata e <span class="story-blank" data-answer="scoarta" onclick="selectBlank(this)">______</span> &#x1F95A;, iar in centru se afla o bila solida de <span class="story-blank" data-answer="fier" onclick="selectBlank(this)">______</span> &#x2699;&#xFE0F; care e foarte, foarte <span class="story-blank" data-answer="fierbinte" onclick="selectBlank(this)">______</span> &#x1F525;!
+            </div>
+        </div>
+
+        <div style="text-align:center; margin-top:15px;">
+            <button onclick="checkStory()" style="background:#00CED1; color:white; border:none; border-radius:15px; padding:12px 30px; font-size:1.1em; font-family:'Fredoka One',cursive; cursor:pointer;">Verifica Povestea! &#x2728;</button>
+            <div id="storyResult" style="font-size:1.3em; font-weight:700; margin-top:15px;"></div>
+        </div>
+    </div>
+
+    <!-- ===== CURIOZITATI ===== -->
+    <div class="section" style="border-color: #FF8C00;">
+        <div class="section-icon">&#x1F4A1;</div>
+        <h2 style="color:#FF8C00; border-color:#FFD280;">Curiozitati Uimitoare despre Pamant!</h2>
+
+        <div class="fun-fact">
+            <div class="fun-fact-icon">&#x1F30D;</div>
+            <div class="fun-fact-text">Pamantul nu este perfect rotund - este putin mai <strong>lat la mijloc</strong> pentru ca se invarte! Ca atunci cand stai pe un carusel si simti ca zbori in lateral!</div>
+        </div>
+
+        <div class="fun-fact">
+            <div class="fun-fact-icon">&#x1F95A;</div>
+            <div class="fun-fact-text">Scoarta Pamantului are doar <strong>5 pana la 70 de kilometri</strong> grosime. Pare mult, dar comparat cu intregul Pamant, e cat <strong>coaja unui ou</strong>!</div>
+        </div>
+
+        <div class="fun-fact">
+            <div class="fun-fact-icon">&#x1F31F;</div>
+            <div class="fun-fact-text">Pentru a sapa <strong>doar 1 kilometru</strong> in adancime, ar trebui sa sapi cat <strong>2 turnuri Eiffel si jumatate</strong> puse unul peste altul!</div>
+        </div>
+
+        <div class="fun-fact">
+            <div class="fun-fact-icon">&#x1F9CB;</div>
+            <div class="fun-fact-text">Pamantul seamana cu un <strong>ceai cu perle</strong>! Cand s-a format, materialele s-au asezat in straturi: rocile usoare la suprafata, cele grele in mijloc, iar metalele la baza!</div>
+        </div>
+
+        <div class="fun-fact">
+            <div class="fun-fact-icon">&#x1F31E;</div>
+            <div class="fun-fact-text">Centrul Pamantului ajunge la <strong>6.000&deg;C</strong> - cam la fel de fierbinte ca suprafata <strong>Soarelui</strong>! De aceea Pamantul este inca cald pe dinauntru, dupa miliarde de ani!</div>
+        </div>
+
+        <div class="fun-fact">
+            <div class="fun-fact-icon">&#x1F501;</div>
+            <div class="fun-fact-text">Daca ai putea sapa o groapa de la <strong>Polul Nord la Polul Sud</strong> si ai arunca un obiect inauntru, gravitatia l-ar face sa cada <strong>la nesfarsit</strong>, dintr-o parte in alta!</div>
+        </div>
+    </div>
+
+    <!-- ===== TEASER ===== -->
+    <div class="teaser">
+        <h2>&#x1F31F; Ce Urmeaza? &#x1F31F;</h2>
+
+        <div class="teaser-question">
+            &#x1F30B; Stii ce se intampla cand <strong>magma</strong> din mantaua Pamantului iese la suprafata?
+        </div>
+
+        <p>Asta vom afla in capitolele urmatoare!</p>
+
+        <div class="teaser-question">
+            &#x1F30E; Si ce e cu <strong>continentele care se misca</strong>? Stiai ca pamantul de sub picioarele tale chiar pluteste putin?
+        </div>
+
+        <p>Oliver promite sa ne povesteasca totul - cu desenele lui amuzante!</p>
+
+        <div class="teaser-question">
+            &#x1F914; Oare Matusa Dee a aflat ca Oliver a gasit toaleta langa camping, in loc sa sape groapa?
+        </div>
+
+        <p style="font-size:1.5em; margin-top:25px;">&#x1F4D6; <strong>Citeste mai departe ca sa afli!</strong> &#x1F4D6;</p>
+        <p style="font-size:1.1em; opacity:0.8;">Aventura lui Oliver continua...</p>
+    </div>
+
+</div>
+
+<!-- Fereastra de Celebrare -->
+<div class="celebration" id="celebration">
+    <div class="celebration-content">
+        <h2>UIMITOR!</h2>
+        <div class="big-emoji">&#x1F389;&#x1F30D;&#x2B50;</div>
+        <p id="celebrationText">Ai sapat pana la centrul Pamantului!</p>
+        <p>Esti un adevarat Mic Geofizician!</p>
+        <button class="close-btn" onclick="closeCelebration()">Continua sa Explorezi!</button>
+    </div>
+</div>
+
+<script>
+    // ===== PARTICULE DE PRAF / PAMANT =====
+    function createDirtParticles() {
+        for (let i = 0; i < 18; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'dirt-particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 5 + 's';
+            particle.style.animationDuration = (4 + Math.random() * 4) + 's';
+            particle.style.width = (4 + Math.random() * 8) + 'px';
+            particle.style.height = particle.style.width;
+            document.body.appendChild(particle);
+        }
+    }
+    createDirtParticles();
+
+    // ===== NAVIGARE =====
+    function scrollToSection(id) {
+        document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ===== URMARIRE PROGRES =====
+    let completedActivities = new Set();
+    const totalActivities = 6;
+
+    function updateProgress(activity) {
+        completedActivities.add(activity);
+        const pct = Math.round((completedActivities.size / totalActivities) * 100);
+        document.getElementById('progressFill').style.width = pct + '%';
+        document.getElementById('progressText').textContent =
+            completedActivities.size === totalActivities
+                ? 'UAU! Ai ajuns la centrul Pamantului! Esti Expert!'
+                : `${completedActivities.size} din ${totalActivities} activitati gata! Sapa mai adanc!`;
+
+        if (completedActivities.size === totalActivities) {
+            setTimeout(() => {
+                document.getElementById('celebration').classList.add('show');
+            }, 500);
+        }
+    }
+
+    // ===== TEST =====
+    let quizScore = 0;
+    let quizAnswered = 0;
+    const totalQuestions = 7;
+
+    const correctMessages = [
+        "BRAVO! Ai nimerit! &#x1F31F;",
+        "SUPER! Corect! &#x1F389;",
+        "MINUNAT! Foarte bine! &#x1F3C6;",
+        "DA! Esti foarte destept! &#x1F9E0;",
+        "FANTASTIC! Raspuns corect! &#x2B50;",
+        "UAU! Perfect! &#x1F525;",
+        "GENIAL! Bravo tie! &#x1F4AA;"
+    ];
+
+    const wrongMessages = [
+        "Ups! Incearca sa citesti capitolul din nou! &#x1F4D6;",
+        "Nu chiar! Raspunsul e in poveste! &#x1F50D;",
+        "Aproape! Uita-te in carte din nou! &#x1F4DA;"
+    ];
+
+    function checkAnswer(el, qId, isCorrect) {
+        const options = document.querySelectorAll(`#${qId} .option`);
+        const alreadyAnswered = Array.from(options).some(o => o.classList.contains('correct') || o.classList.contains('wrong'));
+        if (alreadyAnswered) return;
+
+        const fb = document.getElementById(qId + '-fb');
+
+        if (isCorrect) {
+            el.classList.add('correct');
+            quizScore++;
+            fb.className = 'feedback show correct-fb';
+            fb.innerHTML = correctMessages[Math.floor(Math.random() * correctMessages.length)];
+        } else {
+            el.classList.add('wrong');
+            options.forEach(o => {
+                if (o.onclick.toString().includes('true')) o.classList.add('correct');
+            });
+            fb.className = 'feedback show wrong-fb';
+            fb.innerHTML = wrongMessages[Math.floor(Math.random() * wrongMessages.length)];
+        }
+
+        quizAnswered++;
+
+        if (quizAnswered === totalQuestions) {
+            const scoreEl = document.getElementById('quizScore');
+            scoreEl.style.display = 'block';
+            document.getElementById('scoreNum').textContent = quizScore;
+            let stars = '';
+            for (let i = 0; i < quizScore; i++) stars += '&#x2B50;';
+            document.getElementById('scoreStars').innerHTML = stars || '&#x1F4AA; Incearca sa citesti capitolul!';
+            scoreEl.scrollIntoView({ behavior: 'smooth' });
+            updateProgress('quiz');
+        }
+    }
+
+    // ===== CAUTA CUVINTE =====
+    const wsWords = ['SCOARTA', 'MANTAUA', 'NUCLEU', 'MAGMA', 'FIER', 'GROAPA', 'LOPATA', 'CAMPING'];
+    const gridSize = 10;
+    let grid = [];
+    let selectedCells = [];
+    let wsFound = 0;
+    let wordPositions = {};
+
+    function initWordSearch() {
+        grid = Array(gridSize).fill(null).map(() => Array(gridSize).fill(''));
+
+        wsWords.forEach(word => {
+            placeWord(word);
+        });
+
+        const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        for (let r = 0; r < gridSize; r++) {
+            for (let c = 0; c < gridSize; c++) {
+                if (!grid[r][c]) {
+                    grid[r][c] = letters[Math.floor(Math.random() * 26)];
+                }
+            }
+        }
+
+        renderGrid();
+    }
+
+    function placeWord(word) {
+        const directions = [
+            [0, 1],
+            [1, 0],
+            [1, 1],
+        ];
+
+        let placed = false;
+        let attempts = 0;
+
+        while (!placed && attempts < 200) {
+            const dir = directions[Math.floor(Math.random() * directions.length)];
+            const maxR = gridSize - word.length * dir[0];
+            const maxC = gridSize - word.length * dir[1];
+
+            if (maxR <= 0 || maxC <= 0) { attempts++; continue; }
+
+            const startR = Math.floor(Math.random() * maxR);
+            const startC = Math.floor(Math.random() * maxC);
+
+            let canPlace = true;
+            let positions = [];
+
+            for (let i = 0; i < word.length; i++) {
+                const r = startR + i * dir[0];
+                const c = startC + i * dir[1];
+                if (grid[r][c] && grid[r][c] !== word[i]) {
+                    canPlace = false;
+                    break;
+                }
+                positions.push([r, c]);
+            }
+
+            if (canPlace) {
+                positions.forEach((pos, i) => {
+                    grid[pos[0]][pos[1]] = word[i];
+                });
+                wordPositions[word] = positions;
+                placed = true;
+            }
+            attempts++;
+        }
+
+        if (!placed) {
+            for (let r = 0; r < gridSize; r++) {
+                if (word.length <= gridSize) {
+                    let canPlace = true;
+                    for (let c = 0; c < word.length; c++) {
+                        if (grid[r][c] && grid[r][c] !== word[c]) {
+                            canPlace = false;
+                            break;
+                        }
+                    }
+                    if (canPlace) {
+                        let positions = [];
+                        for (let c = 0; c < word.length; c++) {
+                            grid[r][c] = word[c];
+                            positions.push([r, c]);
+                        }
+                        wordPositions[word] = positions;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    function renderGrid() {
+        const container = document.getElementById('wordGrid');
+        container.innerHTML = '';
+        for (let r = 0; r < gridSize; r++) {
+            for (let c = 0; c < gridSize; c++) {
+                const cell = document.createElement('div');
+                cell.className = 'word-cell';
+                cell.textContent = grid[r][c];
+                cell.dataset.row = r;
+                cell.dataset.col = c;
+                cell.onclick = () => toggleCell(cell, r, c);
+                container.appendChild(cell);
+            }
+        }
+    }
+
+    function toggleCell(cell, r, c) {
+        if (cell.classList.contains('found')) return;
+
+        if (cell.classList.contains('selected')) {
+            cell.classList.remove('selected');
+            selectedCells = selectedCells.filter(sc => !(sc[0] === r && sc[1] === c));
+        } else {
+            cell.classList.add('selected');
+            selectedCells.push([r, c]);
+        }
+
+        checkWordFound();
+    }
+
+    function checkWordFound() {
+        wsWords.forEach(word => {
+            if (document.getElementById('wt-' + word).classList.contains('found-word')) return;
+
+            const positions = wordPositions[word];
+            if (!positions) return;
+
+            const allSelected = positions.every(pos =>
+                selectedCells.some(sc => sc[0] === pos[0] && sc[1] === pos[1])
+            );
+
+            if (allSelected) {
+                positions.forEach(pos => {
+                    const cells = document.querySelectorAll('.word-cell');
+                    cells.forEach(cell => {
+                        if (parseInt(cell.dataset.row) === pos[0] && parseInt(cell.dataset.col) === pos[1]) {
+                            cell.classList.add('found');
+                            cell.classList.remove('selected');
+                        }
+                    });
+                });
+
+                selectedCells = selectedCells.filter(sc =>
+                    !positions.some(pos => pos[0] === sc[0] && pos[1] === sc[1])
+                );
+
+                document.getElementById('wt-' + word).classList.add('found-word');
+                wsFound++;
+                document.getElementById('wsScore').textContent = `Gasite: ${wsFound} / 8`;
+
+                if (wsFound === wsWords.length) {
+                    updateProgress('wordsearch');
+                }
+            }
+        });
+    }
+
+    function clearWordSelection() {
+        selectedCells = [];
+        document.querySelectorAll('.word-cell.selected').forEach(c => c.classList.remove('selected'));
+    }
+
+    initWordSearch();
+
+    // ===== JOC DE POTRIVIRE =====
+    let matchSelected = { left: null, right: null };
+    let matchCount = 0;
+
+    function selectMatch(el, side) {
+        if (el.classList.contains('matched')) return;
+
+        if (matchSelected[side]) {
+            matchSelected[side].classList.remove('selected-match');
+        }
+
+        el.classList.add('selected-match');
+        matchSelected[side] = el;
+
+        if (matchSelected.left && matchSelected.right) {
+            if (matchSelected.left.dataset.match === matchSelected.right.dataset.match) {
+                matchSelected.left.classList.add('matched');
+                matchSelected.right.classList.add('matched');
+                matchSelected.left.classList.remove('selected-match');
+                matchSelected.right.classList.remove('selected-match');
+                matchCount++;
+                document.getElementById('matchScore').textContent = `Potrivite: ${matchCount} / 4`;
+                matchSelected = { left: null, right: null };
+
+                if (matchCount === 4) {
+                    updateProgress('matching');
+                }
+            } else {
+                const l = matchSelected.left;
+                const r = matchSelected.right;
+                l.style.borderColor = '#FF6347';
+                r.style.borderColor = '#FF6347';
+                setTimeout(() => {
+                    l.classList.remove('selected-match');
+                    r.classList.remove('selected-match');
+                    l.style.borderColor = '#90EE90';
+                    r.style.borderColor = '#90EE90';
+                    matchSelected = { left: null, right: null };
+                }, 600);
+            }
+        }
+    }
+
+    // ===== CUVANTUL MISTERIOS =====
+    const mysteryWords = [
+        { word: 'SCOARTA', hint: 'Stratul de la suprafata Pamantului - subtire ca o coaja de ou', emoji: '&#x1F95A;' },
+        { word: 'MANTAUA', hint: 'Stratul gros de 2.800 km - de aici provine magma', emoji: '&#x1F30B;' },
+        { word: 'GRAVITATIA', hint: 'Forta care te trage spre centrul Pamantului', emoji: '&#x1F34E;' },
+    ];
+    let currentMysteryIdx = 0;
+    let mysteryLives = 5;
+    let guessedLetters = new Set();
+    let mysteryWins = 0;
+
+    function initMysteryWord() {
+        const { word, hint, emoji } = mysteryWords[currentMysteryIdx];
+        mysteryLives = 5;
+        guessedLetters = new Set();
+
+        document.getElementById('mysteryEmoji').innerHTML = emoji;
+        document.getElementById('mysteryHint').textContent = 'Indiciu: ' + hint;
+        document.getElementById('mysteryLives').innerHTML = 'Vieti: ' + '&#x2764;&#xFE0F;'.repeat(mysteryLives);
+        document.getElementById('mysteryResult').textContent = '';
+        document.getElementById('nextWordBtn').style.display = 'none';
+
+        const boxesContainer = document.getElementById('letterBoxes');
+        boxesContainer.innerHTML = '';
+        for (let i = 0; i < word.length; i++) {
+            const box = document.createElement('div');
+            box.className = 'letter-box';
+            box.id = 'lb-' + i;
+            box.textContent = '';
+            boxesContainer.appendChild(box);
+        }
+
+        const kb = document.getElementById('keyboard');
+        kb.innerHTML = '';
+        'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(letter => {
+            const btn = document.createElement('button');
+            btn.className = 'key-btn';
+            btn.textContent = letter;
+            btn.onclick = () => guessLetter(letter, btn);
+            kb.appendChild(btn);
+        });
+    }
+
+    function guessLetter(letter, btn) {
+        if (guessedLetters.has(letter)) return;
+        guessedLetters.add(letter);
+        btn.classList.add('used');
+
+        const word = mysteryWords[currentMysteryIdx].word;
+        let found = false;
+
+        for (let i = 0; i < word.length; i++) {
+            if (word[i] === letter) {
+                const box = document.getElementById('lb-' + i);
+                box.textContent = letter;
+                box.classList.add('filled');
+                found = true;
+            }
+        }
+
+        if (!found) {
+            mysteryLives--;
+            let hearts = '';
+            for (let i = 0; i < mysteryLives; i++) hearts += '&#x2764;&#xFE0F;';
+            for (let i = mysteryLives; i < 5; i++) hearts += '&#x1F494;';
+            document.getElementById('mysteryLives').innerHTML = 'Vieti: ' + hearts;
+            btn.style.background = '#FFB6B6';
+        } else {
+            btn.style.background = '#90EE90';
+        }
+
+        let allRevealed = true;
+        for (let i = 0; i < word.length; i++) {
+            if (!document.getElementById('lb-' + i).textContent) {
+                allRevealed = false;
+                break;
+            }
+        }
+
+        if (allRevealed) {
+            document.getElementById('mysteryResult').innerHTML = '&#x1F389; BRAVO! Ai ghicit! Cuvantul este <strong>' + word + '</strong>!';
+            mysteryWins++;
+            showNextWordBtn();
+        } else if (mysteryLives <= 0) {
+            for (let i = 0; i < word.length; i++) {
+                const box = document.getElementById('lb-' + i);
+                if (!box.textContent) {
+                    box.textContent = word[i];
+                    box.style.background = '#FFB6B6';
+                }
+            }
+            document.getElementById('mysteryResult').innerHTML = '&#x1F62E; Cuvantul era <strong>' + word + '</strong>! Buna incercare!';
+            showNextWordBtn();
+        }
+    }
+
+    function showNextWordBtn() {
+        if (currentMysteryIdx < mysteryWords.length - 1) {
+            document.getElementById('nextWordBtn').style.display = 'inline-block';
+        } else {
+            updateProgress('mystery');
+        }
+        document.querySelectorAll('.key-btn').forEach(b => b.classList.add('used'));
+    }
+
+    function nextMysteryWord() {
+        currentMysteryIdx++;
+        if (currentMysteryIdx < mysteryWords.length) {
+            initMysteryWord();
+        }
+    }
+
+    initMysteryWord();
+
+    // ===== ADEVARAT SAU FALS =====
+    let tfScore = 0;
+    let tfAnswered = 0;
+    const totalTF = 5;
+
+    const tfExplanations = {
+        tf1: { correct: "Bravo! Pamantul este putin mai lat la mijloc - se umfla pentru ca se invarte! &#x1F30D;", wrong: "De fapt nu! Pamantul este putin bombat la mijloc - se umfla pentru ca se invarte! &#x1F30D;" },
+        tf2: { correct: "Exact! Nucleul ajunge la 6.000&deg;C - cam la fel ca suprafata Soarelui! &#x1F31E;", wrong: "Ba da! Nucleul are 6.000&deg;C - cam ca suprafata Soarelui! &#x1F31E;" },
+        tf3: { correct: "Asa e! Gravitatia l-ar trage la nesfarsit dintr-o parte in alta! &#x1F501;", wrong: "Chiar asa! Gravitatia l-ar trage la nesfarsit dintr-o parte in alta! &#x1F501;" },
+        tf4: { correct: "Da! Si nu a fost o idee buna - de aceea avea nevoie urgent la toaleta! &#x1F32E;", wrong: "Ba da! Si nu a fost o idee buna - de aceea avea nevoie urgent la toaleta! &#x1F32E;" },
+        tf5: { correct: "Corect! Nucleul este facut din FIER, nu din zahar! &#x2699;&#xFE0F;", wrong: "Nu! Nucleul este facut din FIER topit si solid, nu din zahar! &#x2699;&#xFE0F;" }
+    };
+
+    function checkTF(btn, qId, isTrue, correctAnswer) {
+        const card = document.getElementById(qId);
+        const buttons = card.querySelectorAll('.tf-btn');
+        const alreadyAnswered = Array.from(buttons).some(b => b.classList.contains('correct-tf') || b.classList.contains('wrong-tf'));
+        if (alreadyAnswered) return;
+
+        const fb = document.getElementById(qId + '-fb');
+        const isCorrect = (isTrue === correctAnswer);
+
+        if (isCorrect) {
+            btn.classList.add('correct-tf');
+            tfScore++;
+            fb.style.color = '#2E7D32';
+            fb.innerHTML = tfExplanations[qId].correct;
+        } else {
+            btn.classList.add('wrong-tf');
+            buttons.forEach(b => {
+                if (b !== btn) b.classList.add('correct-tf');
+            });
+            fb.style.color = '#C62828';
+            fb.innerHTML = tfExplanations[qId].wrong;
+        }
+
+        fb.classList.add('show');
+        tfAnswered++;
+
+        if (tfAnswered === totalTF) {
+            const scoreEl = document.getElementById('tfScore');
+            scoreEl.style.display = 'block';
+            document.getElementById('tfScoreNum').textContent = tfScore;
+            let stars = '';
+            for (let i = 0; i < tfScore; i++) stars += '&#x2B50;';
+            document.getElementById('tfScoreStars').innerHTML = stars || '&#x1F4AA; Incearca sa citesti capitolul din nou!';
+            updateProgress('truefalse');
+        }
+    }
+
+    // ===== COMPLETEAZA POVESTEA =====
+    let selectedBlank = null;
+    let selectedWord = null;
+    let filledBlanks = 0;
+    const totalBlanks = 8;
+
+    function selectBlank(el) {
+        document.querySelectorAll('.story-blank').forEach(b => b.style.background = '');
+        el.style.background = '#B0E0E6';
+        selectedBlank = el;
+
+        if (selectedWord) {
+            fillBlank();
+        }
+    }
+
+    function selectBankWord(el) {
+        if (el.classList.contains('used-word')) return;
+        document.querySelectorAll('.bank-word').forEach(w => w.style.background = '');
+        el.style.background = '#B0E0E6';
+        selectedWord = el;
+
+        if (selectedBlank) {
+            fillBlank();
+        }
+    }
+
+    function fillBlank() {
+        if (selectedBlank && selectedWord) {
+            if (!selectedBlank.classList.contains('filled-blank')) {
+                filledBlanks++;
+            }
+            selectedBlank.textContent = selectedWord.textContent;
+            selectedBlank.classList.add('filled-blank');
+            selectedWord.classList.add('used-word');
+
+            selectedBlank.style.background = '';
+            selectedWord.style.background = '';
+            selectedBlank = null;
+            selectedWord = null;
+        }
+    }
+
+    function checkStory() {
+        const blanks = document.querySelectorAll('.story-blank');
+        let correct = 0;
+
+        blanks.forEach(blank => {
+            if (blank.textContent.trim() === blank.dataset.answer) {
+                blank.style.background = '#90EE90';
+                blank.style.borderColor = '#32CD32';
+                correct++;
+            } else if (blank.textContent.trim() !== '______') {
+                blank.style.background = '#FFB6B6';
+                blank.style.borderColor = '#FF6347';
+            }
+        });
+
+        const result = document.getElementById('storyResult');
+        if (correct === totalBlanks) {
+            result.innerHTML = '&#x1F389; PERFECT! Ti-ai amintit toata povestea! &#x1F31F;';
+            result.style.color = '#2E7D32';
+            updateProgress('story');
+        } else {
+            result.innerHTML = `Ai nimerit ${correct} din ${totalBlanks}! Mai incearca! &#x1F4AA;`;
+            result.style.color = '#FF6347';
+        }
+    }
+
+    // ===== CELEBRARE =====
+    function closeCelebration() {
+        document.getElementById('celebration').classList.remove('show');
+    }
+</script>
+
+</body>
+</html>
